@@ -1,0 +1,419 @@
+{
+  "version": {
+    "status": "ok",
+    "version": "R5.2"
+  },
+  "canonical_routes": [
+    {
+      "route": "/",
+      "expected": "dashboard-original.html",
+      "new": {
+        "status": 200,
+        "frame_paths": [
+          "/",
+          "/dashboard-original.html",
+          "/popup-khuyen-mai.html",
+          "/thuong-sieu-thi.html",
+          "/tram-thi-dua.html"
+        ],
+        "expected_frame": true
+      },
+      "old": {
+        "status": 200,
+        "frame_paths": [
+          "/",
+          "/dashboard-original.html",
+          "/popup-khuyen-mai.html",
+          "/thuong-sieu-thi.html",
+          "/tram-thi-dua.html"
+        ],
+        "expected_frame": true
+      }
+    },
+    {
+      "route": "/kiem-ke",
+      "expected": "kiem-ke.html",
+      "new": {
+        "status": 200,
+        "frame_paths": [
+          "/dashboard-original.html",
+          "/kiem-ke",
+          "/kiem-ke.html",
+          "/popup-khuyen-mai.html",
+          "/thuong-sieu-thi.html",
+          "/tram-thi-dua.html"
+        ],
+        "expected_frame": true
+      },
+      "old": {
+        "status": 200,
+        "frame_paths": [
+          "/dashboard-original.html",
+          "/kiem-ke",
+          "/kiem-ke.html",
+          "/popup-khuyen-mai.html",
+          "/thuong-sieu-thi.html",
+          "/tram-thi-dua.html"
+        ],
+        "expected_frame": true
+      }
+    },
+    {
+      "route": "/checklist-cong-viec",
+      "expected": "checklist.html",
+      "new": {
+        "status": 200,
+        "frame_paths": [
+          "/checklist-cong-viec",
+          "/checklist.html",
+          "/dashboard-original.html",
+          "/popup-khuyen-mai.html",
+          "/thuong-sieu-thi.html",
+          "/tram-thi-dua.html"
+        ],
+        "expected_frame": true
+      },
+      "old": {
+        "status": 200,
+        "frame_paths": [
+          "/checklist-cong-viec",
+          "/checklist.html",
+          "/dashboard-original.html",
+          "/popup-khuyen-mai.html",
+          "/thuong-sieu-thi.html",
+          "/tram-thi-dua.html"
+        ],
+        "expected_frame": true
+      }
+    },
+    {
+      "route": "/loc-file",
+      "expected": "loc-file-tool.html",
+      "new": {
+        "status": 200,
+        "frame_paths": [
+          "/dashboard-original.html",
+          "/loc-file",
+          "/loc-file-tool.html",
+          "/popup-khuyen-mai.html",
+          "/thuong-sieu-thi.html",
+          "/tram-thi-dua.html"
+        ],
+        "expected_frame": true
+      },
+      "old": {
+        "status": 200,
+        "frame_paths": [
+          "/dashboard-original.html",
+          "/loc-file",
+          "/loc-file-tool.html",
+          "/popup-khuyen-mai.html",
+          "/thuong-sieu-thi.html",
+          "/tram-thi-dua.html"
+        ],
+        "expected_frame": true
+      }
+    },
+    {
+      "route": "/popup-khuyen-mai",
+      "expected": "popup-khuyen-mai.html",
+      "new": {
+        "status": 200,
+        "frame_paths": [
+          "/dashboard-original.html",
+          "/popup-khuyen-mai",
+          "/popup-khuyen-mai.html",
+          "/thuong-sieu-thi.html",
+          "/tram-thi-dua.html"
+        ],
+        "expected_frame": true
+      },
+      "old": {
+        "status": 200,
+        "frame_paths": [
+          "/dashboard-original.html",
+          "/popup-khuyen-mai",
+          "/popup-khuyen-mai.html",
+          "/thuong-sieu-thi.html",
+          "/tram-thi-dua.html"
+        ],
+        "expected_frame": true
+      }
+    },
+    {
+      "route": "/thiet-ke-in-an",
+      "expected": "thiet-ke-in-an.html",
+      "new": {
+        "status": 200,
+        "frame_paths": [
+          "/dashboard-original.html",
+          "/popup-khuyen-mai.html",
+          "/thiet-ke-in-an",
+          "/thiet-ke-in-an.html",
+          "/thuong-sieu-thi.html",
+          "/tram-thi-dua.html"
+        ],
+        "expected_frame": true
+      },
+      "old": {
+        "status": 200,
+        "frame_paths": [
+          "/dashboard-original.html",
+          "/popup-khuyen-mai.html",
+          "/thiet-ke-in-an",
+          "/thiet-ke-in-an.html",
+          "/thuong-sieu-thi.html",
+          "/tram-thi-dua.html"
+        ],
+        "expected_frame": true
+      }
+    },
+    {
+      "route": "/bao-gia",
+      "expected": "bao-gia.html",
+      "new": {
+        "status": 200,
+        "frame_paths": [
+          "/bao-gia",
+          "/bao-gia.html",
+          "/dashboard-original.html",
+          "/popup-khuyen-mai.html",
+          "/thuong-sieu-thi.html",
+          "/tram-thi-dua.html"
+        ],
+        "expected_frame": true
+      },
+      "old": {
+        "status": 200,
+        "frame_paths": [
+          "/bao-gia",
+          "/bao-gia.html",
+          "/dashboard-original.html",
+          "/popup-khuyen-mai.html",
+          "/thuong-sieu-thi.html",
+          "/tram-thi-dua.html"
+        ],
+        "expected_frame": true
+      }
+    },
+    {
+      "route": "/thu-audio",
+      "expected": "audio.html",
+      "new": {
+        "status": 200,
+        "frame_paths": [
+          "/audio.html",
+          "/dashboard-original.html",
+          "/popup-khuyen-mai.html",
+          "/thu-audio",
+          "/thuong-sieu-thi.html",
+          "/tram-thi-dua.html"
+        ],
+        "expected_frame": true
+      },
+      "old": {
+        "status": 200,
+        "frame_paths": [
+          "/audio.html",
+          "/dashboard-original.html",
+          "/popup-khuyen-mai.html",
+          "/thu-audio",
+          "/thuong-sieu-thi.html",
+          "/tram-thi-dua.html"
+        ],
+        "expected_frame": true
+      }
+    },
+    {
+      "route": "/tram-thi-dua",
+      "expected": "tram-thi-dua.html",
+      "new": {
+        "status": 200,
+        "frame_paths": [
+          "/dashboard-original.html",
+          "/popup-khuyen-mai.html",
+          "/thuong-sieu-thi.html",
+          "/tram-thi-dua",
+          "/tram-thi-dua.html"
+        ],
+        "expected_frame": true
+      },
+      "old": {
+        "status": 200,
+        "frame_paths": [
+          "/dashboard-original.html",
+          "/popup-khuyen-mai.html",
+          "/thuong-sieu-thi.html",
+          "/tram-thi-dua",
+          "/tram-thi-dua.html"
+        ],
+        "expected_frame": true
+      }
+    },
+    {
+      "route": "/thuong-sieu-thi",
+      "expected": "thuong-sieu-thi.html",
+      "new": {
+        "status": 200,
+        "frame_paths": [
+          "/dashboard-original.html",
+          "/popup-khuyen-mai.html",
+          "/thuong-sieu-thi",
+          "/thuong-sieu-thi.html",
+          "/tram-thi-dua.html"
+        ],
+        "expected_frame": true
+      },
+      "old": {
+        "status": 200,
+        "frame_paths": [
+          "/dashboard-original.html",
+          "/popup-khuyen-mai.html",
+          "/thuong-sieu-thi",
+          "/thuong-sieu-thi.html",
+          "/tram-thi-dua.html"
+        ],
+        "expected_frame": true
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "Kiểm kê: nhập/lưu/xuất",
+      "status": "PASS",
+      "detail": "Synthetic IMEI saved, reloaded, JSON exported"
+    },
+    {
+      "name": "Thu Audio: phát/tua/dừng",
+      "status": "PASS",
+      "detail": "play, seek and pause"
+    },
+    {
+      "name": "Thu Audio: tạo kịch bản",
+      "status": "NOT_VERIFIED",
+      "detail": "Locator.fill: Timeout 30000ms exceeded."
+    },
+    {
+      "name": "Checklist: đổi vai trò/bộ lọc/thêm",
+      "status": "PASS",
+      "detail": "role/filter/add dialog exercised; no task submitted"
+    },
+    {
+      "name": "Thiết kế in ấn: tính % giảm",
+      "status": "PASS",
+      "detail": "1,000,000 -> 750,000 = 25%"
+    },
+    {
+      "name": "In ấn: tab POPUP A4",
+      "status": "PASS",
+      "detail": "tab click succeeded; output not yet verified"
+    },
+    {
+      "name": "In ấn: tab POPUP A5",
+      "status": "PASS",
+      "detail": "tab click succeeded; output not yet verified"
+    },
+    {
+      "name": "In ấn: tab FORM MLN",
+      "status": "PASS",
+      "detail": "tab click succeeded; output not yet verified"
+    },
+    {
+      "name": "In ấn: tab FORM MLN (DÁN GIÁ)",
+      "status": "PASS",
+      "detail": "tab click succeeded; output not yet verified"
+    },
+    {
+      "name": "In ấn: tab GVGS HÀNG TUẦN",
+      "status": "PASS",
+      "detail": "tab click succeeded; output not yet verified"
+    },
+    {
+      "name": "In ấn: tab POPUP A7",
+      "status": "PASS",
+      "detail": "tab click succeeded; output not yet verified"
+    },
+    {
+      "name": "In ấn: tab Sticker",
+      "status": "PASS",
+      "detail": "tab click succeeded; output not yet verified"
+    },
+    {
+      "name": "In ấn: tab IN QUẠT MÁY",
+      "status": "PASS",
+      "detail": "tab click succeeded; output not yet verified"
+    },
+    {
+      "name": "In ấn: tab Phiếu bán hàng",
+      "status": "PASS",
+      "detail": "tab click succeeded; output not yet verified"
+    },
+    {
+      "name": "In ấn: tab Lịch sử",
+      "status": "PASS",
+      "detail": "tab click succeeded; output not yet verified"
+    },
+    {
+      "name": "Sticker: sửa/nhân bản/xuất",
+      "status": "PASS",
+      "detail": "edited, duplicated, exported HTML"
+    },
+    {
+      "name": "GVGS: mẫu/lưu danh sách",
+      "status": "PASS",
+      "detail": "example loaded and saved to batch"
+    },
+    {
+      "name": "Code phân ca: tạo/tải JS",
+      "status": "NOT_VERIFIED",
+      "detail": ""
+    },
+    {
+      "name": "Báo giá: nhập thủ công",
+      "status": "PASS",
+      "detail": "manual input accepted; totals/export require separate fixture"
+    },
+    {
+      "name": "Thi đua 102LVK: lưu link cá nhân",
+      "status": "NOT_VERIFIED",
+      "detail": ""
+    },
+    {
+      "name": "Dashboard: chuyển nhóm báo cáo",
+      "status": "PASS",
+      "detail": "navigation clicked; report accuracy needs real source files"
+    },
+    {
+      "name": "Lọc file: chọn file Excel thử",
+      "status": "PASS",
+      "detail": "synthetic file selected; mapping/output not validated"
+    },
+    {
+      "name": "Popup khuyến mãi: kiểm tra màn hình nhập file",
+      "status": "PASS",
+      "detail": "file input present; need real schema to verify calculations"
+    },
+    {
+      "name": "Thưởng siêu thị: kiểm tra màn hình nhập file",
+      "status": "PASS",
+      "detail": "file input present; need real schema to verify calculations"
+    },
+    {
+      "name": "Trạm thi đua: kiểm tra màn hình nhập file",
+      "status": "PASS",
+      "detail": "file input present; need real schema to verify calculations"
+    },
+    {
+      "name": "HTTP /api/warehouse/0",
+      "status": "PASS",
+      "detail": "401"
+    },
+    {
+      "name": "HTTP /audio-mau-local.mp3",
+      "status": "PASS",
+      "detail": "206"
+    }
+  ],
+  "blocked_external": [],
+  "resource_errors": []
+}
