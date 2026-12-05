@@ -1,0 +1,59 @@
+name: MWG Insight original browser verification
+on:
+  push:
+    branches: [recovery/vercel-public-assets-20261205]
+    paths: ['.github/workflows/mwg-browser-qa-20261205.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: mwg-insight-original-20261205
+          run-id: 47487466108
+          github-token: ${{ github.token }}
+          path: original
+      - uses: actions/download-artifact@v4
+        with:
+          name: mwg-print-verified-20261205
+          run-id: 47492479773
+          github-token: ${{ github.token }}
+          path: print
+      - name: Browser smoke test recovered original with all external traffic blocked
+        run: |
+          mkdir -p evidence
+          cp print/thiet-ke-in-an.html original/mwg-insight-dashboard.vercel.app/
+          npm install --no-save --no-package-lock playwright-core@1.51.1
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory original/mwg-insight-dashboard.vercel.app >/tmp/mwg-http.log 2>&1 &
+          cat > smoke.cjs <<'JS'
+          const {chromium}=require('playwright-core'),fs=require('fs');
+          (async()=>{
+            const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
+            const ctx=await browser.newContext({viewport:{width:390,height:844}});
+            const origin='http://127.0.0.1:8765';
+            await ctx.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
+            const results=[];
+            for(const f of fs.readdirSync('original/mwg-insight-dashboard.vercel.app').filter(x=>x.endsWith('.html'))){
+              const page=await ctx.newPage(),errors=[],missing=[];
+              page.on('pageerror',e=>errors.push(String(e).slice(0,180)));
+              page.on('response',r=>{if(r.status()>=400&&r.url().startsWith(origin+'/'))missing.push(r.url().slice(origin.length))});
+              try{const res=await page.goto(origin+'/'+f,{waitUntil:'domcontentloaded',timeout:12000});await page.waitForTimeout(350);results.push({page:f,status:res.status(),title:await page.title(),bodyTextLength:(await page.locator('body').innerText()).length,errors,missing});}
+              catch(e){results.push({page:f,error:String(e).slice(0,250),errors,missing})}
+              await page.close();
+            }
+            fs.writeFileSync('evidence/browser-results.json',JSON.stringify({scope:'recovered original frontend, not R2; external requests blocked',pages:results},null,2));
+            console.log('Pages:',results.length,'HTTP 200:',results.filter(x=>x.status===200).length,'without page errors:',results.filter(x=>x.status===200&&!x.errors.length).length);
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node smoke.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mwg-original-browser-qa-20261205
+          path: evidence/
+          retention-days: 7
