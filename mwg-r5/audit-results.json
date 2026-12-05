@@ -1,0 +1,441 @@
+{
+  "scope": "Original recovered source vs prepared release; static HTML links and controls, not a full functional test",
+  "pages": [
+    {
+      "path": "audio.html",
+      "title": "Thu Audio",
+      "controls": {},
+      "original_title": "Thu Audio",
+      "original_controls": {},
+      "missing_original_control_ids": [],
+      "missing_local_refs": [],
+      "external_hosts": []
+    },
+    {
+      "path": "bao-gia/index.html",
+      "title": "COMPANION MWG",
+      "controls": {
+        "button": 1
+      },
+      "original_title": "COMPANION MWG",
+      "original_controls": {
+        "button": 1
+      },
+      "missing_original_control_ids": [],
+      "missing_local_refs": [],
+      "external_hosts": [
+        "112191work.pages.dev"
+      ]
+    },
+    {
+      "path": "bao-gia.html",
+      "title": "Báo giá",
+      "controls": {},
+      "original_title": "Báo giá",
+      "original_controls": {},
+      "missing_original_control_ids": [],
+      "missing_local_refs": [],
+      "external_hosts": []
+    },
+    {
+      "path": "checklist-cong-viec/index.html",
+      "title": "COMPANION MWG",
+      "controls": {
+        "button": 1
+      },
+      "original_title": "COMPANION MWG",
+      "original_controls": {
+        "button": 1
+      },
+      "missing_original_control_ids": [],
+      "missing_local_refs": [],
+      "external_hosts": [
+        "112191work.pages.dev"
+      ]
+    },
+    {
+      "path": "checklist.html",
+      "title": "Checklist Công việc",
+      "controls": {
+        "select": 1
+      },
+      "original_title": "Checklist Công việc",
+      "original_controls": {
+        "select": 1
+      },
+      "missing_original_control_ids": [],
+      "missing_local_refs": [],
+      "external_hosts": []
+    },
+    {
+      "path": "code-phan-ca-base.html",
+      "title": "CODE PHÂN CA | COMPANION MWG",
+      "controls": {
+        "input": 6,
+        "select": 3,
+        "button": 6,
+        "table": 1,
+        "textarea": 1
+      },
+      "original_title": "CODE PHÂN CA | COMPANION MWG",
+      "original_controls": {
+        "input": 6,
+        "select": 3,
+        "button": 6,
+        "table": 1,
+        "textarea": 1
+      },
+      "missing_original_control_ids": [],
+      "missing_local_refs": [],
+      "external_hosts": [
+        "office.thegioididong.com"
+      ]
+    },
+    {
+      "path": "code-phan-ca.html",
+      "title": "CODE PHÂN CA",
+      "controls": {},
+      "original_title": "CODE PHÂN CA",
+      "original_controls": {},
+      "missing_original_control_ids": [],
+      "missing_local_refs": [],
+      "external_hosts": []
+    },
+    {
+      "path": "dashboard-original.html",
+      "title": "MWG Insight | Dashboard siêu thị",
+      "controls": {
+        "button": 20,
+        "input": 5,
+        "select": 4,
+        "table": 1
+      },
+      "original_title": "MWG Insight | Dashboard siêu thị",
+      "original_controls": {
+        "button": 20,
+        "input": 5,
+        "select": 4,
+        "table": 1
+      },
+      "missing_original_control_ids": [],
+      "missing_local_refs": [],
+      "external_hosts": []
+    },
+    {
+      "path": "gvgs-hang-tuan/index.html",
+      "title": "GVGS HÀNG TUẦN",
+      "controls": {
+        "button": 13,
+        "select": 2
+      },
+      "original_title": "GVGS HÀNG TUẦN",
+      "original_controls": {
+        "button": 13,
+        "select": 2
+      },
+      "missing_original_control_ids": [],
+      "missing_local_refs": [],
+      "external_hosts": []
+    },
+    {
+      "path": "gvgs-hang-tuan.html",
+      "title": "GVGS HÀNG TUẦN",
+      "controls": {
+        "button": 13,
+        "select": 2
+      },
+      "original_title": "GVGS HÀNG TUẦN",
+      "original_controls": {
+        "button": 13,
+        "select": 2
+      },
+      "missing_original_control_ids": [],
+      "missing_local_refs": [],
+      "external_hosts": []
+    },
+    {
+      "path": "index.html",
+      "title": "COMPANION MWG",
+      "controls": {
+        "button": 1
+      },
+      "original_title": "COMPANION MWG",
+      "original_controls": {
+        "button": 1
+      },
+      "missing_original_control_ids": [],
+      "missing_local_refs": [],
+      "external_hosts": [
+        "112191work.pages.dev"
+      ]
+    },
+    {
+      "path": "kiem-ke/index.html",
+      "title": "COMPANION MWG",
+      "controls": {
+        "button": 1
+      },
+      "original_title": "COMPANION MWG",
+      "original_controls": {
+        "button": 1
+      },
+      "missing_original_control_ids": [],
+      "missing_local_refs": [],
+      "external_hosts": [
+        "112191work.pages.dev"
+      ]
+    },
+    {
+      "path": "kiem-ke.html",
+      "title": "KIỂM KÊ | COMPANION MWG",
+      "controls": {
+        "input": 10,
+        "button": 12,
+        "form": 1,
+        "textarea": 1,
+        "table": 1,
+        "video": 1,
+        "select": 2
+      },
+      "original_title": "KIỂM KÊ | COMPANION MWG",
+      "original_controls": {
+        "input": 10,
+        "button": 12,
+        "form": 1,
+        "textarea": 1,
+        "table": 1,
+        "video": 1,
+        "select": 2
+      },
+      "missing_original_control_ids": [],
+      "missing_local_refs": [],
+      "external_hosts": []
+    },
+    {
+      "path": "loc-file/index.html",
+      "title": "COMPANION MWG",
+      "controls": {
+        "button": 1
+      },
+      "original_title": "COMPANION MWG",
+      "original_controls": {
+        "button": 1
+      },
+      "missing_original_control_ids": [],
+      "missing_local_refs": [],
+      "external_hosts": [
+        "112191work.pages.dev"
+      ]
+    },
+    {
+      "path": "loc-file-tool.html",
+      "title": "Lọc File",
+      "controls": {
+        "input": 1,
+        "select": 1,
+        "button": 3,
+        "table": 1
+      },
+      "original_title": "Lọc File",
+      "original_controls": {
+        "input": 1,
+        "select": 1,
+        "button": 3,
+        "table": 1
+      },
+      "missing_original_control_ids": [],
+      "missing_local_refs": [],
+      "external_hosts": [
+        "cdnjs.cloudflare.com"
+      ]
+    },
+    {
+      "path": "popup-khuyen-mai/index.html",
+      "title": "COMPANION MWG",
+      "controls": {
+        "button": 1
+      },
+      "original_title": "COMPANION MWG",
+      "original_controls": {
+        "button": 1
+      },
+      "missing_original_control_ids": [],
+      "missing_local_refs": [],
+      "external_hosts": [
+        "112191work.pages.dev"
+      ]
+    },
+    {
+      "path": "popup-khuyen-mai.html",
+      "title": "Popup KM · ĐMM_HCM_Q06 - 60 Tân Hòa Đông",
+      "controls": {
+        "button": 28,
+        "input": 7,
+        "select": 3,
+        "table": 3,
+        "textarea": 2
+      },
+      "original_title": "Popup KM · ĐMM_HCM_Q06 - 60 Tân Hòa Đông",
+      "original_controls": {
+        "button": 28,
+        "input": 7,
+        "select": 3,
+        "table": 3,
+        "textarea": 2
+      },
+      "missing_original_control_ids": [],
+      "missing_local_refs": [],
+      "external_hosts": [
+        "cdnjs.cloudflare.com",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com"
+      ]
+    },
+    {
+      "path": "sticker-gd.html",
+      "title": "Sticker GD | A4",
+      "controls": {
+        "button": 8,
+        "input": 9
+      },
+      "original_title": "Sticker GD | A4",
+      "original_controls": {
+        "button": 8,
+        "input": 9
+      },
+      "missing_original_control_ids": [],
+      "missing_local_refs": [],
+      "external_hosts": []
+    },
+    {
+      "path": "thi-dua-102lvk.html",
+      "title": "Thi đua 102LVK | MWG Insight",
+      "controls": {
+        "input": 1,
+        "button": 3
+      },
+      "original_title": "Thi đua 102LVK | MWG Insight",
+      "original_controls": {
+        "input": 1,
+        "button": 3
+      },
+      "missing_original_control_ids": [],
+      "missing_local_refs": [],
+      "external_hosts": []
+    },
+    {
+      "path": "thiet-ke-in-an/index.html",
+      "title": "COMPANION MWG",
+      "controls": {
+        "button": 1
+      },
+      "original_title": "COMPANION MWG",
+      "original_controls": {
+        "button": 1
+      },
+      "missing_original_control_ids": [],
+      "missing_local_refs": [],
+      "external_hosts": [
+        "112191work.pages.dev"
+      ]
+    },
+    {
+      "path": "thiet-ke-in-an.html",
+      "title": "Thiết kế & In ấn · Companion MWG",
+      "controls": {},
+      "original_title": null,
+      "original_controls": null,
+      "missing_original_control_ids": [],
+      "missing_local_refs": [],
+      "external_hosts": []
+    },
+    {
+      "path": "thu-audio/index.html",
+      "title": "COMPANION MWG",
+      "controls": {
+        "button": 1
+      },
+      "original_title": "COMPANION MWG",
+      "original_controls": {
+        "button": 1
+      },
+      "missing_original_control_ids": [],
+      "missing_local_refs": [],
+      "external_hosts": [
+        "112191work.pages.dev"
+      ]
+    },
+    {
+      "path": "thuong-sieu-thi/index.html",
+      "title": "COMPANION MWG",
+      "controls": {
+        "button": 1
+      },
+      "original_title": "COMPANION MWG",
+      "original_controls": {
+        "button": 1
+      },
+      "missing_original_control_ids": [],
+      "missing_local_refs": [],
+      "external_hosts": [
+        "112191work.pages.dev"
+      ]
+    },
+    {
+      "path": "thuong-sieu-thi.html",
+      "title": "Thưởng Siêu Thị · MWG Insight",
+      "controls": {
+        "input": 1,
+        "select": 1,
+        "table": 1
+      },
+      "original_title": "Thưởng Siêu Thị · MWG Insight",
+      "original_controls": {
+        "input": 1,
+        "select": 1,
+        "table": 1
+      },
+      "missing_original_control_ids": [],
+      "missing_local_refs": [],
+      "external_hosts": [
+        "cdnjs.cloudflare.com"
+      ]
+    },
+    {
+      "path": "tram-thi-dua/index.html",
+      "title": "COMPANION MWG",
+      "controls": {
+        "button": 1
+      },
+      "original_title": "COMPANION MWG",
+      "original_controls": {
+        "button": 1
+      },
+      "missing_original_control_ids": [],
+      "missing_local_refs": [],
+      "external_hosts": [
+        "112191work.pages.dev"
+      ]
+    },
+    {
+      "path": "tram-thi-dua.html",
+      "title": "Trạm Thi Đua ĐMX",
+      "controls": {
+        "input": 6,
+        "button": 1,
+        "table": 1
+      },
+      "original_title": "Trạm Thi Đua ĐMX",
+      "original_controls": {
+        "input": 6,
+        "button": 1,
+        "table": 1
+      },
+      "missing_original_control_ids": [],
+      "missing_local_refs": [],
+      "external_hosts": []
+    }
+  ],
+  "html_count": 26,
+  "missing_refs": 0
+}

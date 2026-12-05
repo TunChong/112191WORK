@@ -99,6 +99,10 @@
     }
   ],
   "tests": [
+    "Guest can use inventory without password",
+    "Guest personal inventory persists locally",
+    "Separate visitors cannot see each other inventory",
+    "Guest cannot write shared warehouse",
     "A saves IMEI",
     "B stale update rejected; pending value retained",
     "B receives A after reload",
