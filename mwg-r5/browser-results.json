@@ -101,6 +101,7 @@
   "tests": [
     "A saves IMEI",
     "B stale update rejected; pending value retained",
-    "B receives A after reload"
+    "B receives A after reload",
+    "Audio unavailable from original; explicit fallback shown"
   ]
 }

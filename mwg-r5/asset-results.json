@@ -1,0 +1,14 @@
+{
+  "audio-mau-local.mp3": {
+    "available": false,
+    "reason": "FileNotFoundError"
+  },
+  "line-qr-tunchongdei.png": {
+    "available": false,
+    "reason": "HTTPError"
+  },
+  "vietqr-payment.png": {
+    "available": false,
+    "reason": "HTTPError"
+  }
+}
