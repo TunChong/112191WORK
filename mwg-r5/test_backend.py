@@ -32,6 +32,17 @@ class Tests(unittest.TestCase):
    s,d=self.req('/api/quote-data?kind=product&url=https://www.dienmayxanh.com/a');self.assertEqual(s,200);self.assertEqual(d['title'],'Model 123')
   with patch.object(server,'fetch',return_value=('https://cdn.tgdd.vn/a.jpg','image/jpeg',b'\xff\xd8\xffx')):
    self.assertTrue(self.req('/api/quote-data?kind=image&url=https://cdn.tgdd.vn/a.jpg')[1]['data_url'].startswith('data:image/jpeg;base64,'))
+ def test_quote_connection_retry(self):
+  from unittest.mock import MagicMock
+  one=MagicMock();one.request.side_effect=TimeoutError()
+  two=MagicMock();response=two.getresponse.return_value;response.status=200;response.getheader.return_value='text/html';response.read.return_value=b'html'
+  with patch.object(server.socket,'getaddrinfo',return_value=[(None,None,None,None,('8.8.8.8',443)),(None,None,None,None,('1.1.1.1',443))]),patch.object(server,'PinnedHTTPS',side_effect=[one,two]):
+   self.assertEqual(server.fetch('https://www.dienmayxanh.com/a',server.PRODUCT,1024)[2],b'html')
+  self.assertTrue(one.close.called and two.close.called)
+ def test_quote_cache_fallback(self):
+  sample={'title':'Verified fixture','image':'https://cdn.tgdd.vn/a.jpg','images':['https://cdn.tgdd.vn/a.jpg']}
+  with patch.object(server,'fetch',side_effect=TimeoutError()),patch.object(server,'quote_cache',return_value=sample):
+   status,data=self.req('/api/quote-data?kind=product&url=https://www.dienmayxanh.com/a',auth=False);self.assertEqual(status,200);self.assertEqual(data['title'],'Verified fixture')
  def test_ssrf(self):
   for u in ['http://127.0.0.1','https://localhost','https://www.dienmayxanh.com.evil.com','https://www.dienmayxanh.com:444/','https://x@www.dienmayxanh.com/']:
    with self.assertRaises(ValueError):server.checked(u,server.PRODUCT)

@@ -29,6 +29,7 @@ jobs:
         run: |
           python -m pip install mutagen==1.47.0
           python prepare.py ../original ../print
+          python quote_cache_build.py
           python audit.py
           python test_backend.py
           python -m pip install cryptography playwright
@@ -40,7 +41,7 @@ jobs:
           python cipher.py encrypt
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add server.py site.encrypted browser-results.json asset-results.json audit-results.json
+          git add server.py site.encrypted browser-results.json asset-results.json audit-results.json quote-results.json
           git diff --cached --quiet || git commit -m 'release: validated encrypted MWG R5 site'
           git push origin HEAD:release/112191-render-r5
       - uses: actions/upload-artifact@v4
@@ -51,6 +52,7 @@ jobs:
             mwg-r5/browser-results.json
             mwg-r5/asset-results.json
             mwg-r5/audit-results.json
+            mwg-r5/quote-results.json
           retention-days: 7
 
 # Rotate recipient public key after accidental disclosure, 2026-12-05.
@@ -62,3 +64,5 @@ jobs:
 # R5.1: validate MP3 with pinned Python metadata reader instead of external ffprobe.
 
 # R5.2: guest inventory, private admin and complete static route audit.
+
+# Quote: bounded transient retries and verified product metadata snapshot.

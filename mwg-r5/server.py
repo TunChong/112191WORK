@@ -126,19 +126,33 @@ def checked(url,allowed):
     if p.scheme!='https' or p.hostname not in allowed or p.username or p.password or p.port not in (None,443):raise ValueError('Chỉ hỗ trợ link HTTPS chính thức MWG/CDN cho phép')
     return p
 def fetch(url,allowed,max_bytes):
-    for _ in range(5):
-        p=checked(url,allowed);ips={x[4][0] for x in socket.getaddrinfo(p.hostname,443,type=socket.SOCK_STREAM)}
+    deadline=time.monotonic()+22
+    for _ in range(4):
+        p=checked(url,allowed)
+        ips=list(dict.fromkeys(x[4][0] for x in socket.getaddrinfo(p.hostname,443,type=socket.SOCK_STREAM)))
         if not ips or any(not ipaddress.ip_address(x).is_global for x in ips):raise ValueError('Địa chỉ mạng không được phép')
-        c=PinnedHTTPS(p.hostname,sorted(ips,key=lambda x:':' in x)[0])
-        try:
-            c.request('GET',(p.path or '/')+('?' + p.query if p.query else ''),headers={'User-Agent':'MWG-Independent-Quote/1.0','Accept':'text/html,image/*','Accept-Encoding':'identity'})
-            r=c.getresponse()
-            if r.status in (301,302,303,307,308):url=urljoin(url,r.getheader('Location',''));continue
-            if r.status!=200:raise ValueError('Nguồn sản phẩm trả HTTP '+str(r.status))
-            ct=r.getheader('Content-Type','').split(';')[0].lower();data=r.read(max_bytes+1)
-            if len(data)>max_bytes:raise ValueError('Tệp nguồn quá lớn')
-            return url,ct,data
-        finally:c.close()
+        last=None;redirect=None
+        for ip in sorted(ips,key=lambda x:':' in x)[:3]:
+            remaining=deadline-time.monotonic()
+            if remaining<=0:raise TimeoutError('Source connection deadline')
+            c=PinnedHTTPS(p.hostname,ip);c.timeout=min(7,remaining)
+            try:
+                c.request('GET',(p.path or '/')+('?' + p.query if p.query else ''),headers={'User-Agent':'MWG-Independent-Quote/1.1','Accept':'text/html,application/xhtml+xml,image/*','Accept-Encoding':'identity','Accept-Language':'vi-VN,vi;q=0.9'})
+                r=c.getresponse()
+                if r.status in (301,302,303,307,308):
+                    redirect=urljoin(url,r.getheader('Location',''));break
+                if r.status!=200:raise ValueError('Nguồn sản phẩm trả HTTP '+str(r.status))
+                ct=r.getheader('Content-Type','').split(';')[0].lower();data=r.read(max_bytes+1)
+                if len(data)>max_bytes:raise ValueError('Tệp nguồn quá lớn')
+                return url,ct,data
+            except (OSError,http.client.HTTPException) as e:
+                last=e
+                # Retry connection failures only; never retry explicit denial or invalid TLS.
+                if isinstance(e,ssl.SSLCertVerificationError):raise
+            finally:c.close()
+        if redirect is not None:url=redirect;continue
+        if last:raise last
+        raise OSError('No source response')
     raise ValueError('Quá nhiều chuyển hướng')
 class Metadata(HTMLParser):
     def __init__(self):super().__init__(convert_charrefs=True);self.meta={};self.ld=[];self.in_ld=False;self.buff=[]
@@ -183,6 +197,23 @@ def image_type(data,ct):
     if ct=='image/webp' and data[:4]==b'RIFF' and data[8:12]==b'WEBP':return ct
     if ct=='image/gif' and data[:6] in (b'GIF87a',b'GIF89a'):return ct
     raise ValueError('Định dạng ảnh không hợp lệ')
+def quote_cache(kind,url):
+    try:
+        q=checked(url,PRODUCT if kind=='product' else IMAGE)
+        key=q.hostname+q.path.rstrip('/') if kind=='product' and not q.query else url
+        data=json.loads((ROOT/'site'/'quote-cache.json').read_text())
+        entry=data.get(kind,{}).get(key)
+        if not isinstance(entry,dict):return None
+        if kind=='product':
+            if not entry.get('title') or not entry.get('image'):return None
+            checked(entry['image'],IMAGE)
+            return dict(entry,source='verified-cache')
+        v=entry.get('data_url','')
+        ct,b=v.split(';base64,',1)
+        raw=base64.b64decode(b,validate=True)
+        if len(raw)>4_000_000 or ct!='data:'+image_type(raw,ct.removeprefix('data:')):return None
+        return entry
+    except (ValueError,OSError,TypeError,AttributeError,KeyError):return None
 def is_db_error(e):
     if isinstance(e,sqlite3.Error):return True
     if DATABASE_URL:
@@ -257,11 +288,27 @@ class Handler(SimpleHTTPRequestHandler):
                 try:
                     q=parse_qs(p.query);kind=q.get('kind',[''])[0];url=q.get('url',[''])[0]
                     if kind=='product':
-                        u,ct,d=fetch(url,PRODUCT,4_000_000)
-                        if ct!='text/html':raise ValueError('Nguồn không phải trang sản phẩm')
-                        return self.json(parse_product(u,d))
+                        checked(url,PRODUCT)
+                        try:
+                            u,ct,d=fetch(url,PRODUCT,4_000_000)
+                            if ct not in ('text/html','application/xhtml+xml'):raise ValueError('Nguồn không phải trang sản phẩm')
+                            product=parse_product(u,d)
+                            return self.json(product)
+                        except (OSError,http.client.HTTPException,ValueError) as e:
+                            cached=quote_cache('product',url)
+                            print('quote product unavailable:',type(e).__name__,flush=True)
+                            if cached:return self.json(cached)
+                            if isinstance(e,ValueError):raise
+                            return self.json({'error':'Không kết nối được nguồn Điện Máy Xanh/TGDD từ máy chủ. Có thể nhập tên và tải ảnh thủ công.'},502)
                     if kind=='image':
-                        _,ct,d=fetch(url,IMAGE,4_000_000);typ=image_type(d,ct);return self.json({'ok':True,'data_url':'data:'+typ+';base64,'+base64.b64encode(d).decode()})
+                        checked(url,IMAGE)
+                        cached=quote_cache('image',url)
+                        if cached:return self.json(cached)
+                        try:
+                            _,ct,d=fetch(url,IMAGE,4_000_000);typ=image_type(d,ct);return self.json({'ok':True,'data_url':'data:'+typ+';base64,'+base64.b64encode(d).decode()})
+                        except (OSError,http.client.HTTPException) as e:
+                            print('quote image unavailable:',type(e).__name__,flush=True)
+                            return self.json({'error':'Không tải được hình từ máy chủ ảnh. Hãy chọn ảnh trên thiết bị.'},502)
                     raise ValueError('Loại truy vấn không hỗ trợ')
                 finally:QUOTE_SLOTS.release()
             if p.path.startswith('/api/'):return self.json({'error':'Không tìm thấy API'},404)
