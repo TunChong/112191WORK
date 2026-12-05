@@ -53,3 +53,5 @@ jobs:
           name: mwg-r5-test-evidence
           path: mwg-r5/browser-results.json
           retention-days: 7
+
+# Rotate recipient public key after accidental disclosure, 2026-12-05.
