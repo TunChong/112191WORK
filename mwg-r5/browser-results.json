@@ -1,0 +1,106 @@
+{
+  "scope": "external requests blocked",
+  "pages": [
+    {
+      "page": "audio.html",
+      "status": 200,
+      "errors": [],
+      "title": "Thu Audio"
+    },
+    {
+      "page": "bao-gia.html",
+      "status": 200,
+      "errors": [],
+      "title": "Báo giá"
+    },
+    {
+      "page": "checklist.html",
+      "status": 200,
+      "errors": [],
+      "title": "Checklist Công việc"
+    },
+    {
+      "page": "code-phan-ca-base.html",
+      "status": 200,
+      "errors": [],
+      "title": "CODE PHÂN CA | COMPANION MWG"
+    },
+    {
+      "page": "code-phan-ca.html",
+      "status": 200,
+      "errors": [],
+      "title": "CODE PHÂN CA | COMPANION MWG"
+    },
+    {
+      "page": "dashboard-original.html",
+      "status": 200,
+      "errors": [],
+      "title": "MWG Insight | Dashboard siêu thị"
+    },
+    {
+      "page": "gvgs-hang-tuan.html",
+      "status": 200,
+      "errors": [],
+      "title": "GVGS HÀNG TUẦN"
+    },
+    {
+      "page": "index.html",
+      "status": 200,
+      "errors": [],
+      "title": "COMPANION MWG"
+    },
+    {
+      "page": "kiem-ke.html",
+      "status": 200,
+      "errors": [],
+      "title": "KIỂM KÊ | COMPANION MWG"
+    },
+    {
+      "page": "loc-file-tool.html",
+      "status": 200,
+      "errors": [],
+      "title": "Lọc File"
+    },
+    {
+      "page": "popup-khuyen-mai.html",
+      "status": 200,
+      "errors": [],
+      "title": "Popup KM · ĐMM_HCM_Q06 - 60 Tân Hòa Đông"
+    },
+    {
+      "page": "sticker-gd.html",
+      "status": 200,
+      "errors": [],
+      "title": "Sticker GD | A4"
+    },
+    {
+      "page": "thi-dua-102lvk.html",
+      "status": 200,
+      "errors": [],
+      "title": "Thi đua 102LVK | MWG Insight"
+    },
+    {
+      "page": "thiet-ke-in-an.html",
+      "status": 200,
+      "errors": [],
+      "title": "Thiết kế & In ấn · Companion MWG"
+    },
+    {
+      "page": "thuong-sieu-thi.html",
+      "status": 200,
+      "errors": [],
+      "title": "Thưởng Siêu Thị · MWG Insight"
+    },
+    {
+      "page": "tram-thi-dua.html",
+      "status": 200,
+      "errors": [],
+      "title": "Trạm Thi Đua ĐMX"
+    }
+  ],
+  "tests": [
+    "A saves IMEI",
+    "B stale update rejected; pending value retained",
+    "B receives A after reload"
+  ]
+}
