@@ -1,0 +1,2875 @@
+{
+  "health": {
+    "status": "ok",
+    "version": "R5.2"
+  },
+  "routes": [
+    {
+      "path": "/",
+      "new": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      },
+      "old": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      }
+    },
+    {
+      "path": "/audio.html",
+      "new": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      },
+      "old": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      }
+    },
+    {
+      "path": "/bao-gia/index.html",
+      "new": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      },
+      "old": {
+        "status": 404,
+        "auth": false
+      }
+    },
+    {
+      "path": "/bao-gia.html",
+      "new": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      },
+      "old": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      }
+    },
+    {
+      "path": "/checklist-cong-viec/index.html",
+      "new": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      },
+      "old": {
+        "status": 404,
+        "auth": false
+      }
+    },
+    {
+      "path": "/checklist.html",
+      "new": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      },
+      "old": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      }
+    },
+    {
+      "path": "/code-phan-ca-base.html",
+      "new": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      },
+      "old": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      }
+    },
+    {
+      "path": "/code-phan-ca.html",
+      "new": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      },
+      "old": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      }
+    },
+    {
+      "path": "/dashboard-original.html",
+      "new": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      },
+      "old": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      }
+    },
+    {
+      "path": "/gvgs-hang-tuan/index.html",
+      "new": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      },
+      "old": {
+        "status": 404,
+        "auth": false
+      }
+    },
+    {
+      "path": "/gvgs-hang-tuan.html",
+      "new": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      },
+      "old": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      }
+    },
+    {
+      "path": "/kiem-ke/index.html",
+      "new": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      },
+      "old": {
+        "status": 404,
+        "auth": false
+      }
+    },
+    {
+      "path": "/kiem-ke.html",
+      "new": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      },
+      "old": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      }
+    },
+    {
+      "path": "/loc-file/index.html",
+      "new": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      },
+      "old": {
+        "status": 404,
+        "auth": false
+      }
+    },
+    {
+      "path": "/loc-file-tool.html",
+      "new": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      },
+      "old": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      }
+    },
+    {
+      "path": "/popup-khuyen-mai/index.html",
+      "new": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      },
+      "old": {
+        "status": 404,
+        "auth": false
+      }
+    },
+    {
+      "path": "/popup-khuyen-mai.html",
+      "new": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      },
+      "old": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      }
+    },
+    {
+      "path": "/sticker-gd.html",
+      "new": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      },
+      "old": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      }
+    },
+    {
+      "path": "/thi-dua-102lvk.html",
+      "new": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      },
+      "old": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      }
+    },
+    {
+      "path": "/thiet-ke-in-an/index.html",
+      "new": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      },
+      "old": {
+        "status": 404,
+        "auth": false
+      }
+    },
+    {
+      "path": "/thiet-ke-in-an.html",
+      "new": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      },
+      "old": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      }
+    },
+    {
+      "path": "/thu-audio/index.html",
+      "new": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      },
+      "old": {
+        "status": 404,
+        "auth": false
+      }
+    },
+    {
+      "path": "/thuong-sieu-thi/index.html",
+      "new": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      },
+      "old": {
+        "status": 404,
+        "auth": false
+      }
+    },
+    {
+      "path": "/thuong-sieu-thi.html",
+      "new": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      },
+      "old": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      }
+    },
+    {
+      "path": "/tram-thi-dua/index.html",
+      "new": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      },
+      "old": {
+        "status": 404,
+        "auth": false
+      }
+    },
+    {
+      "path": "/tram-thi-dua.html",
+      "new": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      },
+      "old": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      }
+    },
+    {
+      "path": "/bao-gia",
+      "new": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      },
+      "old": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      }
+    },
+    {
+      "path": "/checklist-cong-viec",
+      "new": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      },
+      "old": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      }
+    },
+    {
+      "path": "/gvgs-hang-tuan",
+      "new": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      },
+      "old": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      }
+    },
+    {
+      "path": "/kiem-ke",
+      "new": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      },
+      "old": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      }
+    },
+    {
+      "path": "/loc-file",
+      "new": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      },
+      "old": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      }
+    },
+    {
+      "path": "/popup-khuyen-mai",
+      "new": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      },
+      "old": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      }
+    },
+    {
+      "path": "/thiet-ke-in-an",
+      "new": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      },
+      "old": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      }
+    },
+    {
+      "path": "/thu-audio",
+      "new": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      },
+      "old": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      }
+    },
+    {
+      "path": "/thuong-sieu-thi",
+      "new": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      },
+      "old": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      }
+    },
+    {
+      "path": "/tram-thi-dua",
+      "new": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      },
+      "old": {
+        "status": 200,
+        "type": "text/html",
+        "auth": false
+      }
+    }
+  ],
+  "pages": [
+    {
+      "path": "/audio.html",
+      "status": 200,
+      "frames": [
+        {
+          "path": "/audio.html",
+          "title": "Thu Audio",
+          "buttons": [
+            {
+              "id": "audioSamplePlay",
+              "text": "▶ Nghe thử"
+            },
+            {
+              "id": "",
+              "text": "Lấy lại kịch bản từ form"
+            },
+            {
+              "id": "",
+              "text": "Sao chép kịch bản"
+            },
+            {
+              "id": "",
+              "text": "LƯU YÊU CẦU AUDIO"
+            }
+          ],
+          "inputs": [
+            {
+              "id": "audioSampleSeek",
+              "type": "range"
+            },
+            {
+              "id": "",
+              "type": "text"
+            },
+            {
+              "id": "",
+              "type": "text"
+            },
+            {
+              "id": "",
+              "type": "text"
+            },
+            {
+              "id": "",
+              "type": "text"
+            },
+            {
+              "id": "",
+              "type": "text"
+            },
+            {
+              "id": "",
+              "type": "text"
+            },
+            {
+              "id": "",
+              "type": "text"
+            },
+            {
+              "id": "",
+              "type": "text"
+            },
+            {
+              "id": "",
+              "type": "text"
+            },
+            {
+              "id": "",
+              "type": "text"
+            },
+            {
+              "id": "",
+              "type": "text"
+            },
+            {
+              "id": "",
+              "type": "text"
+            },
+            {
+              "id": "",
+              "type": "text"
+            },
+            {
+              "id": "",
+              "type": "text"
+            },
+            {
+              "id": "",
+              "type": "text"
+            },
+            {
+              "id": "audioScript",
+              "type": "textarea"
+            }
+          ],
+          "tabs": []
+        }
+      ],
+      "errors": [],
+      "failed": []
+    },
+    {
+      "path": "/bao-gia/index.html",
+      "status": 200,
+      "frames": [
+        {
+          "path": "/bao-gia/index.html",
+          "title": "COMPANION MWG",
+          "buttons": [],
+          "inputs": [],
+          "tabs": []
+        },
+        {
+          "path": "/dashboard-original.html",
+          "title": "MWG Insight | Dashboard siêu thị",
+          "buttons": [
+            {
+              "id": "",
+              "text": "🏆\nThưởng\n›"
+            },
+            {
+              "id": "",
+              "text": "📈\nDoanh Thu\n›"
+            },
+            {
+              "id": "",
+              "text": "🎯\nThi đua\n›"
+            },
+            {
+              "id": "tram-nav",
+              "text": "🏅\nTrạm Thi Đua\n›"
+            },
+            {
+              "id": "snapshot-a4",
+              "text": "📸 Chụp báo cáo A4"
+            },
+            {
+              "id": "upload-all",
+              "text": "＋\nTải 3 file"
+            },
+            {
+              "id": "remove-data",
+              "text": "🗑\nXóa dữ liệu"
+            },
+            {
+              "id": "upload-current",
+              "text": "↥\nCập nhật tab này"
+            },
+            {
+              "id": "web-upload-start",
+              "text": "＋ Tải 3 file Excel"
+            },
+            {
+              "id": "",
+              "text": "Tổng hợp thưởng"
+            },
+            {
+              "id": "",
+              "text": "Danh sách giải"
+            },
+            {
+              "id": "",
+              "text": "Chi tiết theo ngành"
+            },
+            {
+              "id": "store-query-clear",
+              "text": "×"
+            },
+            {
+              "id": "clear-filters",
+              "text": "↻ Xóa tất cả bộ lọc"
+            },
+            {
+              "id": "export-csv",
+              "text": "↓ Xuất CSV"
+            },
+            {
+              "id": "page-prev",
+              "text": "←"
+            },
+            {
+              "id": "page-next",
+              "text": "→"
+            },
+            {
+              "id": "detail-close",
+              "text": "×"
+            }
+          ],
+          "inputs": [
+            {
+              "id": "region-filter",
+              "type": "select-one"
+            },
+            {
+              "id": "channel-filter",
+              "type": "select-one"
+            },
+            {
+              "id": "store-query",
+              "type": "text"
+            },
+            {
+              "id": "all-cols",
+              "type": "checkbox"
+            },
+            {
+              "id": "page-size",
+              "type": "select-one"
+            }
+          ],
+          "tabs": []
+        }
+      ],
+      "errors": [],
+      "failed": []
+    },
+    {
+      "path": "/bao-gia.html",
+      "status": 200,
+      "frames": [
+        {
+          "path": "/bao-gia.html",
+          "title": "Báo giá",
+          "buttons": [
+            {
+              "id": "",
+              "text": "📷 Chụp bảng báo giá"
+            },
+            {
+              "id": "",
+              "text": "📄 Xuất PDF"
+            },
+            {
+              "id": "",
+              "text": "🖨 In báo giá"
+            },
+            {
+              "id": "",
+              "text": "Lấy tên & hình"
+            },
+            {
+              "id": "",
+              "text": "Xóa sản phẩm"
+            },
+            {
+              "id": "",
+              "text": "Lấy tên & hình"
+            },
+            {
+              "id": "",
+              "text": "Xóa sản phẩm"
+            },
+            {
+              "id": "",
+              "text": "Lấy tên & hình"
+            },
+            {
+              "id": "",
+              "text": "Xóa sản phẩm"
+            },
+            {
+              "id": "",
+              "text": "Lấy tên & hình"
+            },
+            {
+              "id": "",
+              "text": "Xóa sản phẩm"
+            },
+            {
+              "id": "",
+              "text": "Lấy tên & hình"
+            },
+            {
+              "id": "",
+              "text": "Xóa sản phẩm"
+            },
+            {
+              "id": "",
+              "text": "Lấy tên & hình"
+            },
+            {
+              "id": "",
+              "text": "Xóa sản phẩm"
+            },
+            {
+              "id": "",
+              "text": "📷 Chụp bảng báo giá"
+            },
+            {
+              "id": "",
+              "text": "📄 Xuất PDF"
+            },
+            {
+              "id": "",
+              "text": "🖨 In báo giá"
+            }
+          ],
+          "inputs": [
+            {
+              "id": "qChannel",
+              "type": "select-one"
+            },
+            {
+              "id": "qSearch",
+              "type": "text"
+            },
+            {
+              "id": "qStore",
+              "type": "select-one"
+            },
+            {
+              "id": "qExtra",
+              "type": "text"
+            },
+            {
+              "id": "qDate",
+              "type": "date"
+            },
+            {
+              "id": "qValid",
+              "type": "date"
+            },
+            {
+              "id": "qClient",
+              "type": "text"
+            },
+            {
+              "id": "qClientAddress",
+              "type": "text"
+            },
+            {
+              "id": "qClientTax",
+              "type": "text"
+            },
+            {
+              "id": "qClientEmail",
+              "type": "email"
+            },
+            {
+              "id": "qContact",
+              "type": "text"
+            },
+            {
+              "id": "qContactPhone",
+              "type": "text"
+            },
+            {
+              "id": "",
+              "type": "url"
+            },
+            {
+              "id": "",
+              "type": "text"
+            },
+            {
+              "id": "",
+              "type": "number"
+            },
+            {
+              "id": "",
+              "type": "number"
+            },
+            {
+              "id": "",
+              "type": "url"
+            },
+            {
+              "id": "",
+              "type": "file"
+            },
+            {
+              "id": "",
+              "type": "url"
+            },
+            {
+              "id": "",
+              "type": "text"
+            },
+            {
+              "id": "",
+              "type": "number"
+            },
+            {
+              "id": "",
+              "type": "number"
+            },
+            {
+              "id": "",
+              "type": "url"
+            },
+            {
+              "id": "",
+              "type": "file"
+            },
+            {
+              "id": "",
+              "type": "url"
+            }
+          ],
+          "tabs": []
+        }
+      ],
+      "errors": [],
+      "failed": []
+    },
+    {
+      "path": "/checklist-cong-viec/index.html",
+      "status": 200,
+      "frames": [
+        {
+          "path": "/checklist-cong-viec/index.html",
+          "title": "COMPANION MWG",
+          "buttons": [],
+          "inputs": [],
+          "tabs": []
+        },
+        {
+          "path": "/dashboard-original.html",
+          "title": "MWG Insight | Dashboard siêu thị",
+          "buttons": [
+            {
+              "id": "",
+              "text": "🏆\nThưởng\n›"
+            },
+            {
+              "id": "",
+              "text": "📈\nDoanh Thu\n›"
+            },
+            {
+              "id": "",
+              "text": "🎯\nThi đua\n›"
+            },
+            {
+              "id": "tram-nav",
+              "text": "🏅\nTrạm Thi Đua\n›"
+            },
+            {
+              "id": "snapshot-a4",
+              "text": "📸 Chụp báo cáo A4"
+            },
+            {
+              "id": "upload-all",
+              "text": "＋\nTải 3 file"
+            },
+            {
+              "id": "remove-data",
+              "text": "🗑\nXóa dữ liệu"
+            },
+            {
+              "id": "upload-current",
+              "text": "↥\nCập nhật tab này"
+            },
+            {
+              "id": "web-upload-start",
+              "text": "＋ Tải 3 file Excel"
+            },
+            {
+              "id": "",
+              "text": "Tổng hợp thưởng"
+            },
+            {
+              "id": "",
+              "text": "Danh sách giải"
+            },
+            {
+              "id": "",
+              "text": "Chi tiết theo ngành"
+            },
+            {
+              "id": "store-query-clear",
+              "text": "×"
+            },
+            {
+              "id": "clear-filters",
+              "text": "↻ Xóa tất cả bộ lọc"
+            },
+            {
+              "id": "export-csv",
+              "text": "↓ Xuất CSV"
+            },
+            {
+              "id": "page-prev",
+              "text": "←"
+            },
+            {
+              "id": "page-next",
+              "text": "→"
+            },
+            {
+              "id": "detail-close",
+              "text": "×"
+            }
+          ],
+          "inputs": [
+            {
+              "id": "region-filter",
+              "type": "select-one"
+            },
+            {
+              "id": "channel-filter",
+              "type": "select-one"
+            },
+            {
+              "id": "store-query",
+              "type": "text"
+            },
+            {
+              "id": "all-cols",
+              "type": "checkbox"
+            },
+            {
+              "id": "page-size",
+              "type": "select-one"
+            }
+          ],
+          "tabs": []
+        }
+      ],
+      "errors": [],
+      "failed": []
+    },
+    {
+      "path": "/checklist.html",
+      "status": 200,
+      "frames": [
+        {
+          "path": "/checklist.html",
+          "title": "Checklist Công việc",
+          "buttons": [
+            {
+              "id": "",
+              "text": "＋ Thêm công việc"
+            },
+            {
+              "id": "",
+              "text": "Cần làm 0"
+            },
+            {
+              "id": "",
+              "text": "Hoàn tất"
+            },
+            {
+              "id": "",
+              "text": "Quá hạn 3"
+            }
+          ],
+          "inputs": [
+            {
+              "id": "role",
+              "type": "select-one"
+            }
+          ],
+          "tabs": []
+        }
+      ],
+      "errors": [],
+      "failed": []
+    },
+    {
+      "path": "/code-phan-ca-base.html",
+      "status": 200,
+      "frames": [
+        {
+          "path": "/code-phan-ca-base.html",
+          "title": "CODE PHÂN CA | COMPANION MWG",
+          "buttons": [
+            {
+              "id": "generate",
+              "text": "⚡ TẠO CODE PHÂN CA"
+            },
+            {
+              "id": "copy",
+              "text": "📋 Sao chép"
+            },
+            {
+              "id": "download",
+              "text": "⬇ Tải .js"
+            },
+            {
+              "id": "add",
+              "text": ""
+            },
+            {
+              "id": "check",
+              "text": ""
+            },
+            {
+              "id": "reset",
+              "text": ""
+            }
+          ],
+          "inputs": [
+            {
+              "id": "monday",
+              "type": "date"
+            },
+            {
+              "id": "from",
+              "type": "select-one"
+            },
+            {
+              "id": "to",
+              "type": "select-one"
+            },
+            {
+              "id": "off",
+              "type": "color"
+            },
+            {
+              "id": "kho",
+              "type": "color"
+            },
+            {
+              "id": "cash",
+              "type": "color"
+            },
+            {
+              "id": "ship",
+              "type": "color"
+            },
+            {
+              "id": "mode",
+              "type": "select-one"
+            },
+            {
+              "id": "code",
+              "type": "textarea"
+            }
+          ],
+          "tabs": []
+        }
+      ],
+      "errors": [],
+      "failed": []
+    },
+    {
+      "path": "/code-phan-ca.html",
+      "status": 200,
+      "frames": [
+        {
+          "path": "/code-phan-ca.html",
+          "title": "CODE PHÂN CA",
+          "buttons": [],
+          "inputs": [],
+          "tabs": []
+        }
+      ],
+      "errors": [],
+      "failed": []
+    },
+    {
+      "path": "/dashboard-original.html",
+      "status": 200,
+      "frames": [
+        {
+          "path": "/dashboard-original.html",
+          "title": "MWG Insight | Dashboard siêu thị",
+          "buttons": [
+            {
+              "id": "",
+              "text": "🏆\nThưởng\n›"
+            },
+            {
+              "id": "",
+              "text": "📈\nDoanh Thu\n›"
+            },
+            {
+              "id": "",
+              "text": "🎯\nThi đua\n›"
+            },
+            {
+              "id": "tram-nav",
+              "text": "🏅\nTrạm Thi Đua\n›"
+            },
+            {
+              "id": "snapshot-a4",
+              "text": "📸 Chụp báo cáo A4"
+            },
+            {
+              "id": "upload-all",
+              "text": "＋\nTải 3 file"
+            },
+            {
+              "id": "remove-data",
+              "text": "🗑\nXóa dữ liệu"
+            },
+            {
+              "id": "upload-current",
+              "text": "↥\nCập nhật tab này"
+            },
+            {
+              "id": "web-upload-start",
+              "text": "＋ Tải 3 file Excel"
+            },
+            {
+              "id": "",
+              "text": "Tổng hợp thưởng"
+            },
+            {
+              "id": "",
+              "text": "Danh sách giải"
+            },
+            {
+              "id": "",
+              "text": "Chi tiết theo ngành"
+            },
+            {
+              "id": "store-query-clear",
+              "text": "×"
+            },
+            {
+              "id": "clear-filters",
+              "text": "↻ Xóa tất cả bộ lọc"
+            },
+            {
+              "id": "export-csv",
+              "text": "↓ Xuất CSV"
+            },
+            {
+              "id": "page-prev",
+              "text": "←"
+            },
+            {
+              "id": "page-next",
+              "text": "→"
+            },
+            {
+              "id": "detail-close",
+              "text": "×"
+            }
+          ],
+          "inputs": [
+            {
+              "id": "region-filter",
+              "type": "select-one"
+            },
+            {
+              "id": "channel-filter",
+              "type": "select-one"
+            },
+            {
+              "id": "store-query",
+              "type": "text"
+            },
+            {
+              "id": "all-cols",
+              "type": "checkbox"
+            },
+            {
+              "id": "page-size",
+              "type": "select-one"
+            }
+          ],
+          "tabs": []
+        },
+        {
+          "path": "/tram-thi-dua.html",
+          "title": "Trạm Thi Đua ĐMX",
+          "buttons": [],
+          "inputs": [],
+          "tabs": []
+        }
+      ],
+      "errors": [],
+      "failed": []
+    },
+    {
+      "path": "/gvgs-hang-tuan/index.html",
+      "status": 200,
+      "frames": [
+        {
+          "path": "/gvgs-hang-tuan/index.html",
+          "title": "GVGS HÀNG TUẦN",
+          "buttons": [
+            {
+              "id": "tab-editor",
+              "text": "Thiết kế mẫu"
+            },
+            {
+              "id": "tab-batch",
+              "text": "Danh sách đã lưu (0)"
+            },
+            {
+              "id": "example",
+              "text": "Nạp ví dụ"
+            },
+            {
+              "id": "clear",
+              "text": "Xóa nội dung"
+            },
+            {
+              "id": "save-next",
+              "text": "Lưu và tiếp tục"
+            },
+            {
+              "id": "finish",
+              "text": "Hoàn tất"
+            },
+            {
+              "id": "print",
+              "text": "🖨 In ngay / Lưu PDF"
+            },
+            {
+              "id": "png",
+              "text": "Tải PNG 450 DPI"
+            }
+          ],
+          "inputs": [
+            {
+              "id": "mode",
+              "type": "select-one"
+            },
+            {
+              "id": "margin",
+              "type": "select-one"
+            },
+            {
+              "id": "gvgs-0-category",
+              "type": "text"
+            },
+            {
+              "id": "gvgs-0-name",
+              "type": "textarea"
+            },
+            {
+              "id": "gvgs-0-original",
+              "type": "text"
+            },
+            {
+              "id": "gvgs-0-price",
+              "type": "text"
+            },
+            {
+              "id": "gvgs-0-qty",
+              "type": "text"
+            },
+            {
+              "id": "gvgs-0-period",
+              "type": "text"
+            },
+            {
+              "id": "gvgs-0-code",
+              "type": "text"
+            }
+          ],
+          "tabs": [
+            "Thiết kế mẫu",
+            "Danh sách đã lưu (0)"
+          ]
+        }
+      ],
+      "errors": [],
+      "failed": []
+    },
+    {
+      "path": "/gvgs-hang-tuan.html",
+      "status": 200,
+      "frames": [
+        {
+          "path": "/gvgs-hang-tuan.html",
+          "title": "GVGS HÀNG TUẦN",
+          "buttons": [
+            {
+              "id": "tab-editor",
+              "text": "Thiết kế mẫu"
+            },
+            {
+              "id": "tab-batch",
+              "text": "Danh sách đã lưu (0)"
+            },
+            {
+              "id": "example",
+              "text": "Nạp ví dụ"
+            },
+            {
+              "id": "clear",
+              "text": "Xóa nội dung"
+            },
+            {
+              "id": "save-next",
+              "text": "Lưu và tiếp tục"
+            },
+            {
+              "id": "finish",
+              "text": "Hoàn tất"
+            },
+            {
+              "id": "print",
+              "text": "🖨 In ngay / Lưu PDF"
+            },
+            {
+              "id": "png",
+              "text": "Tải PNG 450 DPI"
+            }
+          ],
+          "inputs": [
+            {
+              "id": "mode",
+              "type": "select-one"
+            },
+            {
+              "id": "margin",
+              "type": "select-one"
+            },
+            {
+              "id": "gvgs-0-category",
+              "type": "text"
+            },
+            {
+              "id": "gvgs-0-name",
+              "type": "textarea"
+            },
+            {
+              "id": "gvgs-0-original",
+              "type": "text"
+            },
+            {
+              "id": "gvgs-0-price",
+              "type": "text"
+            },
+            {
+              "id": "gvgs-0-qty",
+              "type": "text"
+            },
+            {
+              "id": "gvgs-0-period",
+              "type": "text"
+            },
+            {
+              "id": "gvgs-0-code",
+              "type": "text"
+            }
+          ],
+          "tabs": [
+            "Thiết kế mẫu",
+            "Danh sách đã lưu (0)"
+          ]
+        }
+      ],
+      "errors": [],
+      "failed": []
+    },
+    {
+      "path": "/index.html",
+      "status": 200,
+      "frames": [
+        {
+          "path": "/index.html",
+          "title": "COMPANION MWG",
+          "buttons": [],
+          "inputs": [],
+          "tabs": []
+        },
+        {
+          "path": "/dashboard-original.html",
+          "title": "MWG Insight | Dashboard siêu thị",
+          "buttons": [
+            {
+              "id": "",
+              "text": "🏆\nThưởng\n›"
+            },
+            {
+              "id": "",
+              "text": "📈\nDoanh Thu\n›"
+            },
+            {
+              "id": "",
+              "text": "🎯\nThi đua\n›"
+            },
+            {
+              "id": "tram-nav",
+              "text": "🏅\nTrạm Thi Đua\n›"
+            },
+            {
+              "id": "snapshot-a4",
+              "text": "📸 Chụp báo cáo A4"
+            },
+            {
+              "id": "upload-all",
+              "text": "＋\nTải 3 file"
+            },
+            {
+              "id": "remove-data",
+              "text": "🗑\nXóa dữ liệu"
+            },
+            {
+              "id": "upload-current",
+              "text": "↥\nCập nhật tab này"
+            },
+            {
+              "id": "web-upload-start",
+              "text": "＋ Tải 3 file Excel"
+            },
+            {
+              "id": "",
+              "text": "Tổng hợp thưởng"
+            },
+            {
+              "id": "",
+              "text": "Danh sách giải"
+            },
+            {
+              "id": "",
+              "text": "Chi tiết theo ngành"
+            },
+            {
+              "id": "store-query-clear",
+              "text": "×"
+            },
+            {
+              "id": "clear-filters",
+              "text": "↻ Xóa tất cả bộ lọc"
+            },
+            {
+              "id": "export-csv",
+              "text": "↓ Xuất CSV"
+            },
+            {
+              "id": "page-prev",
+              "text": "←"
+            },
+            {
+              "id": "page-next",
+              "text": "→"
+            },
+            {
+              "id": "detail-close",
+              "text": "×"
+            }
+          ],
+          "inputs": [
+            {
+              "id": "region-filter",
+              "type": "select-one"
+            },
+            {
+              "id": "channel-filter",
+              "type": "select-one"
+            },
+            {
+              "id": "store-query",
+              "type": "text"
+            },
+            {
+              "id": "all-cols",
+              "type": "checkbox"
+            },
+            {
+              "id": "page-size",
+              "type": "select-one"
+            }
+          ],
+          "tabs": []
+        }
+      ],
+      "errors": [],
+      "failed": []
+    },
+    {
+      "path": "/kiem-ke/index.html",
+      "status": 200,
+      "frames": [
+        {
+          "path": "/kiem-ke/index.html",
+          "title": "COMPANION MWG",
+          "buttons": [],
+          "inputs": [],
+          "tabs": []
+        },
+        {
+          "path": "/dashboard-original.html",
+          "title": "MWG Insight | Dashboard siêu thị",
+          "buttons": [
+            {
+              "id": "",
+              "text": "🏆\nThưởng\n›"
+            },
+            {
+              "id": "",
+              "text": "📈\nDoanh Thu\n›"
+            },
+            {
+              "id": "",
+              "text": "🎯\nThi đua\n›"
+            },
+            {
+              "id": "tram-nav",
+              "text": "🏅\nTrạm Thi Đua\n›"
+            },
+            {
+              "id": "snapshot-a4",
+              "text": "📸 Chụp báo cáo A4"
+            },
+            {
+              "id": "upload-all",
+              "text": "＋\nTải 3 file"
+            },
+            {
+              "id": "remove-data",
+              "text": "🗑\nXóa dữ liệu"
+            },
+            {
+              "id": "upload-current",
+              "text": "↥\nCập nhật tab này"
+            },
+            {
+              "id": "web-upload-start",
+              "text": "＋ Tải 3 file Excel"
+            },
+            {
+              "id": "",
+              "text": "Tổng hợp thưởng"
+            },
+            {
+              "id": "",
+              "text": "Danh sách giải"
+            },
+            {
+              "id": "",
+              "text": "Chi tiết theo ngành"
+            },
+            {
+              "id": "store-query-clear",
+              "text": "×"
+            },
+            {
+              "id": "clear-filters",
+              "text": "↻ Xóa tất cả bộ lọc"
+            },
+            {
+              "id": "export-csv",
+              "text": "↓ Xuất CSV"
+            },
+            {
+              "id": "page-prev",
+              "text": "←"
+            },
+            {
+              "id": "page-next",
+              "text": "→"
+            },
+            {
+              "id": "detail-close",
+              "text": "×"
+            }
+          ],
+          "inputs": [
+            {
+              "id": "region-filter",
+              "type": "select-one"
+            },
+            {
+              "id": "channel-filter",
+              "type": "select-one"
+            },
+            {
+              "id": "store-query",
+              "type": "text"
+            },
+            {
+              "id": "all-cols",
+              "type": "checkbox"
+            },
+            {
+              "id": "page-size",
+              "type": "select-one"
+            }
+          ],
+          "tabs": []
+        }
+      ],
+      "errors": [],
+      "failed": []
+    },
+    {
+      "path": "/kiem-ke.html",
+      "status": 200,
+      "frames": [
+        {
+          "path": "/kiem-ke.html",
+          "title": "KIỂM KÊ | COMPANION MWG",
+          "buttons": [
+            {
+              "id": "preview-export",
+              "text": "Sao lưu JSON"
+            },
+            {
+              "id": "preview-open",
+              "text": ""
+            },
+            {
+              "id": "preview-personal",
+              "text": ""
+            },
+            {
+              "id": "",
+              "text": "KIỂM KÊ CÓ IMEI\nĐối chiếu từng IMEI / serial"
+            },
+            {
+              "id": "",
+              "text": "KIỂM KÊ KHÔNG IMEI\nĐối chiếu theo số lượng"
+            },
+            {
+              "id": "",
+              "text": "KIỂM KÊ CHỦ ĐỘNG\nTạo danh sách kiểm thực tế"
+            },
+            {
+              "id": "",
+              "text": "1. Tồn kho"
+            },
+            {
+              "id": "",
+              "text": "2. Đối chiếu"
+            },
+            {
+              "id": "",
+              "text": "3. Báo cáo thiếu dư"
+            },
+            {
+              "id": "",
+              "text": "Data trùng"
+            },
+            {
+              "id": "stockImportBtn",
+              "text": "↑ NHẬP EXCEL TỒN KHO"
+            },
+            {
+              "id": "stockNext",
+              "text": "SANG ĐỐI CHIẾU →"
+            },
+            {
+              "id": "addBtn",
+              "text": "+ Thêm dòng"
+            },
+            {
+              "id": "pasteBtn",
+              "text": ""
+            },
+            {
+              "id": "clearBtn",
+              "text": "Xóa dữ liệu mục này"
+            },
+            {
+              "id": "exportBtn",
+              "text": "↓ Xuất Excel"
+            },
+            {
+              "id": "prevBtn",
+              "text": "‹ Trước"
+            },
+            {
+              "id": "nextBtn",
+              "text": "Sau ›"
+            }
+          ],
+          "inputs": [
+            {
+              "id": "catalogFile",
+              "type": "file"
+            },
+            {
+              "id": "preview-warehouse",
+              "type": "text"
+            },
+            {
+              "id": "preview-access",
+              "type": "password"
+            },
+            {
+              "id": "code",
+              "type": "text"
+            },
+            {
+              "id": "name",
+              "type": "text"
+            },
+            {
+              "id": "value",
+              "type": "text"
+            },
+            {
+              "id": "paste",
+              "type": "textarea"
+            },
+            {
+              "id": "search",
+              "type": "text"
+            }
+          ],
+          "tabs": []
+        }
+      ],
+      "errors": [],
+      "failed": []
+    },
+    {
+      "path": "/loc-file/index.html",
+      "status": 200,
+      "frames": [
+        {
+          "path": "/loc-file/index.html",
+          "title": "COMPANION MWG",
+          "buttons": [],
+          "inputs": [],
+          "tabs": []
+        },
+        {
+          "path": "/dashboard-original.html",
+          "title": "MWG Insight | Dashboard siêu thị",
+          "buttons": [
+            {
+              "id": "",
+              "text": "🏆\nThưởng\n›"
+            },
+            {
+              "id": "",
+              "text": "📈\nDoanh Thu\n›"
+            },
+            {
+              "id": "",
+              "text": "🎯\nThi đua\n›"
+            },
+            {
+              "id": "tram-nav",
+              "text": "🏅\nTrạm Thi Đua\n›"
+            },
+            {
+              "id": "snapshot-a4",
+              "text": "📸 Chụp báo cáo A4"
+            },
+            {
+              "id": "upload-all",
+              "text": "＋\nTải 3 file"
+            },
+            {
+              "id": "remove-data",
+              "text": "🗑\nXóa dữ liệu"
+            },
+            {
+              "id": "upload-current",
+              "text": "↥\nCập nhật tab này"
+            },
+            {
+              "id": "web-upload-start",
+              "text": "＋ Tải 3 file Excel"
+            },
+            {
+              "id": "",
+              "text": "Tổng hợp thưởng"
+            },
+            {
+              "id": "",
+              "text": "Danh sách giải"
+            },
+            {
+              "id": "",
+              "text": "Chi tiết theo ngành"
+            },
+            {
+              "id": "store-query-clear",
+              "text": "×"
+            },
+            {
+              "id": "clear-filters",
+              "text": "↻ Xóa tất cả bộ lọc"
+            },
+            {
+              "id": "export-csv",
+              "text": "↓ Xuất CSV"
+            },
+            {
+              "id": "page-prev",
+              "text": "←"
+            },
+            {
+              "id": "page-next",
+              "text": "→"
+            },
+            {
+              "id": "detail-close",
+              "text": "×"
+            }
+          ],
+          "inputs": [
+            {
+              "id": "region-filter",
+              "type": "select-one"
+            },
+            {
+              "id": "channel-filter",
+              "type": "select-one"
+            },
+            {
+              "id": "store-query",
+              "type": "text"
+            },
+            {
+              "id": "all-cols",
+              "type": "checkbox"
+            },
+            {
+              "id": "page-size",
+              "type": "select-one"
+            }
+          ],
+          "tabs": []
+        }
+      ],
+      "errors": [],
+      "failed": []
+    },
+    {
+      "path": "/loc-file-tool.html",
+      "status": 200,
+      "frames": [
+        {
+          "path": "/loc-file-tool.html",
+          "title": "Lọc File",
+          "buttons": [],
+          "inputs": [],
+          "tabs": [
+            "LỌC MODEL TRÙNG"
+          ]
+        }
+      ],
+      "errors": [],
+      "failed": []
+    },
+    {
+      "path": "/popup-khuyen-mai/index.html",
+      "status": 200,
+      "frames": [
+        {
+          "path": "/popup-khuyen-mai/index.html",
+          "title": "COMPANION MWG",
+          "buttons": [],
+          "inputs": [],
+          "tabs": []
+        },
+        {
+          "path": "/dashboard-original.html",
+          "title": "MWG Insight | Dashboard siêu thị",
+          "buttons": [
+            {
+              "id": "",
+              "text": "🏆\nThưởng\n›"
+            },
+            {
+              "id": "",
+              "text": "📈\nDoanh Thu\n›"
+            },
+            {
+              "id": "",
+              "text": "🎯\nThi đua\n›"
+            },
+            {
+              "id": "tram-nav",
+              "text": "🏅\nTrạm Thi Đua\n›"
+            },
+            {
+              "id": "snapshot-a4",
+              "text": "📸 Chụp báo cáo A4"
+            },
+            {
+              "id": "upload-all",
+              "text": "＋\nTải 3 file"
+            },
+            {
+              "id": "remove-data",
+              "text": "🗑\nXóa dữ liệu"
+            },
+            {
+              "id": "upload-current",
+              "text": "↥\nCập nhật tab này"
+            },
+            {
+              "id": "web-upload-start",
+              "text": "＋ Tải 3 file Excel"
+            },
+            {
+              "id": "",
+              "text": "Tổng hợp thưởng"
+            },
+            {
+              "id": "",
+              "text": "Danh sách giải"
+            },
+            {
+              "id": "",
+              "text": "Chi tiết theo ngành"
+            },
+            {
+              "id": "store-query-clear",
+              "text": "×"
+            },
+            {
+              "id": "clear-filters",
+              "text": "↻ Xóa tất cả bộ lọc"
+            },
+            {
+              "id": "export-csv",
+              "text": "↓ Xuất CSV"
+            },
+            {
+              "id": "page-prev",
+              "text": "←"
+            },
+            {
+              "id": "page-next",
+              "text": "→"
+            },
+            {
+              "id": "detail-close",
+              "text": "×"
+            }
+          ],
+          "inputs": [
+            {
+              "id": "region-filter",
+              "type": "select-one"
+            },
+            {
+              "id": "channel-filter",
+              "type": "select-one"
+            },
+            {
+              "id": "store-query",
+              "type": "text"
+            },
+            {
+              "id": "all-cols",
+              "type": "checkbox"
+            },
+            {
+              "id": "page-size",
+              "type": "select-one"
+            }
+          ],
+          "tabs": []
+        }
+      ],
+      "errors": [],
+      "failed": []
+    },
+    {
+      "path": "/popup-khuyen-mai.html",
+      "status": 200,
+      "frames": [
+        {
+          "path": "/popup-khuyen-mai.html",
+          "title": "Popup KM · ĐMM_HCM_Q06 - 60 Tân Hòa Đông",
+          "buttons": [
+            {
+              "id": "btnLoad",
+              "text": "Nạp file Excel"
+            },
+            {
+              "id": "btnDeleteFiles",
+              "text": "XÓA FILE"
+            },
+            {
+              "id": "",
+              "text": "① Tồn kho"
+            },
+            {
+              "id": "",
+              "text": "② In popup"
+            }
+          ],
+          "inputs": [],
+          "tabs": []
+        }
+      ],
+      "errors": [],
+      "failed": []
+    },
+    {
+      "path": "/sticker-gd.html",
+      "status": 200,
+      "frames": [
+        {
+          "path": "/sticker-gd.html",
+          "title": "Sticker GD | A4",
+          "buttons": [
+            {
+              "id": "printOne",
+              "text": "🖨 In sản phẩm này"
+            },
+            {
+              "id": "printAll",
+              "text": "In tất cả"
+            },
+            {
+              "id": "",
+              "text": "1. Bộ lau nhà Delites\nMH-HomePlus X2 · 270.000 đ"
+            },
+            {
+              "id": "add",
+              "text": "+ Thêm mới"
+            },
+            {
+              "id": "copy",
+              "text": "Nhân bản"
+            },
+            {
+              "id": "remove",
+              "text": "Xóa SP"
+            },
+            {
+              "id": "reset",
+              "text": "Khôi phục mẫu"
+            },
+            {
+              "id": "saveFile",
+              "text": "Lưu HTML hiện tại"
+            },
+            {
+              "id": "applyDate",
+              "text": "Áp dụng thời gian cho tất cả SP"
+            }
+          ],
+          "inputs": [
+            {
+              "id": "label",
+              "type": "text"
+            },
+            {
+              "id": "date",
+              "type": "text"
+            },
+            {
+              "id": "name",
+              "type": "text"
+            },
+            {
+              "id": "brand",
+              "type": "text"
+            },
+            {
+              "id": "model",
+              "type": "text"
+            },
+            {
+              "id": "old",
+              "type": "text"
+            },
+            {
+              "id": "price",
+              "type": "text"
+            },
+            {
+              "id": "code",
+              "type": "text"
+            },
+            {
+              "id": "qty",
+              "type": "number"
+            }
+          ],
+          "tabs": []
+        }
+      ],
+      "errors": [],
+      "failed": []
+    },
+    {
+      "path": "/thi-dua-102lvk.html",
+      "status": 200,
+      "frames": [
+        {
+          "path": "/thi-dua-102lvk.html",
+          "title": "Thi đua 102LVK | MWG Insight",
+          "buttons": [
+            {
+              "id": "save",
+              "text": "Lưu liên kết"
+            },
+            {
+              "id": "open",
+              "text": "↗ MỞ DASHBOARD – 1 CLICK"
+            },
+            {
+              "id": "clear",
+              "text": "Xóa liên kết"
+            }
+          ],
+          "inputs": [
+            {
+              "id": "input",
+              "type": "url"
+            }
+          ],
+          "tabs": []
+        }
+      ],
+      "errors": [],
+      "failed": []
+    },
+    {
+      "path": "/thiet-ke-in-an/index.html",
+      "status": 200,
+      "frames": [
+        {
+          "path": "/thiet-ke-in-an/index.html",
+          "title": "COMPANION MWG",
+          "buttons": [],
+          "inputs": [],
+          "tabs": []
+        },
+        {
+          "path": "/dashboard-original.html",
+          "title": "MWG Insight | Dashboard siêu thị",
+          "buttons": [
+            {
+              "id": "",
+              "text": "🏆\nThưởng\n›"
+            },
+            {
+              "id": "",
+              "text": "📈\nDoanh Thu\n›"
+            },
+            {
+              "id": "",
+              "text": "🎯\nThi đua\n›"
+            },
+            {
+              "id": "tram-nav",
+              "text": "🏅\nTrạm Thi Đua\n›"
+            },
+            {
+              "id": "snapshot-a4",
+              "text": "📸 Chụp báo cáo A4"
+            },
+            {
+              "id": "upload-all",
+              "text": "＋\nTải 3 file"
+            },
+            {
+              "id": "remove-data",
+              "text": "🗑\nXóa dữ liệu"
+            },
+            {
+              "id": "upload-current",
+              "text": "↥\nCập nhật tab này"
+            },
+            {
+              "id": "web-upload-start",
+              "text": "＋ Tải 3 file Excel"
+            },
+            {
+              "id": "",
+              "text": "Tổng hợp thưởng"
+            },
+            {
+              "id": "",
+              "text": "Danh sách giải"
+            },
+            {
+              "id": "",
+              "text": "Chi tiết theo ngành"
+            },
+            {
+              "id": "store-query-clear",
+              "text": "×"
+            },
+            {
+              "id": "clear-filters",
+              "text": "↻ Xóa tất cả bộ lọc"
+            },
+            {
+              "id": "export-csv",
+              "text": "↓ Xuất CSV"
+            },
+            {
+              "id": "page-prev",
+              "text": "←"
+            },
+            {
+              "id": "page-next",
+              "text": "→"
+            },
+            {
+              "id": "detail-close",
+              "text": "×"
+            }
+          ],
+          "inputs": [
+            {
+              "id": "region-filter",
+              "type": "select-one"
+            },
+            {
+              "id": "channel-filter",
+              "type": "select-one"
+            },
+            {
+              "id": "store-query",
+              "type": "text"
+            },
+            {
+              "id": "all-cols",
+              "type": "checkbox"
+            },
+            {
+              "id": "page-size",
+              "type": "select-one"
+            }
+          ],
+          "tabs": []
+        }
+      ],
+      "errors": [],
+      "failed": []
+    },
+    {
+      "path": "/thiet-ke-in-an.html",
+      "status": 200,
+      "frames": [
+        {
+          "path": "/thiet-ke-in-an.html",
+          "title": "Thiết kế & In ấn · Companion MWG",
+          "buttons": [
+            {
+              "id": "mwg-catalog-clear",
+              "text": "Xóa danh mục"
+            },
+            {
+              "id": "mwg-lookup-find",
+              "text": "Tìm"
+            },
+            {
+              "id": "mwg-lookup-reset",
+              "text": "×"
+            },
+            {
+              "id": "mwg-discount-calc",
+              "text": "TÍNH % GIẢM"
+            },
+            {
+              "id": "mwg-discount-clear",
+              "text": "Xóa"
+            },
+            {
+              "id": "",
+              "text": "POPUP A4"
+            },
+            {
+              "id": "",
+              "text": "POPUP A5"
+            },
+            {
+              "id": "",
+              "text": "FORM MLN"
+            },
+            {
+              "id": "mwg-mln-tab",
+              "text": "FORM MLN (DÁN GIÁ)"
+            },
+            {
+              "id": "",
+              "text": "GVGS HÀNG TUẦN"
+            },
+            {
+              "id": "",
+              "text": "POPUP A7"
+            },
+            {
+              "id": "",
+              "text": "Sticker"
+            },
+            {
+              "id": "",
+              "text": "IN QUẠT MÁY"
+            },
+            {
+              "id": "",
+              "text": "Phiếu bán hàng"
+            },
+            {
+              "id": "",
+              "text": "Lịch sử"
+            },
+            {
+              "id": "",
+              "text": "MẪU 1"
+            },
+            {
+              "id": "",
+              "text": "MẪU 2"
+            },
+            {
+              "id": "",
+              "text": "🖨\nIn ngay"
+            },
+            {
+              "id": "",
+              "text": "XUẤT EXCEL DỮ LIỆU"
+            },
+            {
+              "id": "",
+              "text": "Lưu nháp trên máy"
+            },
+            {
+              "id": "",
+              "text": "Tải PNG 450 DPI"
+            }
+          ],
+          "inputs": [
+            {
+              "id": "mwg-catalog-file",
+              "type": "file"
+            },
+            {
+              "id": "mwg-lookup-code",
+              "type": "text"
+            },
+            {
+              "id": "mwg-discount-original",
+              "type": "text"
+            },
+            {
+              "id": "mwg-discount-sale",
+              "type": "text"
+            },
+            {
+              "id": "mwgx-p-titlePreset",
+              "type": "select-one"
+            },
+            {
+              "id": "mwgx-p-bannerTitle",
+              "type": "text"
+            },
+            {
+              "id": "",
+              "type": "text"
+            },
+            {
+              "id": "",
+              "type": "text"
+            },
+            {
+              "id": "",
+              "type": "number"
+            },
+            {
+              "id": "",
+              "type": "number"
+            },
+            {
+              "id": "",
+              "type": "text"
+            },
+            {
+              "id": "",
+              "type": "date"
+            },
+            {
+              "id": "",
+              "type": "text"
+            },
+            {
+              "id": "",
+              "type": "text"
+            },
+            {
+              "id": "",
+              "type": "number"
+            },
+            {
+              "id": "",
+              "type": "number"
+            },
+            {
+              "id": "",
+              "type": "text"
+            },
+            {
+              "id": "",
+              "type": "date"
+            }
+          ],
+          "tabs": []
+        }
+      ],
+      "errors": [],
+      "failed": []
+    },
+    {
+      "path": "/thu-audio/index.html",
+      "status": 200,
+      "frames": [
+        {
+          "path": "/thu-audio/index.html",
+          "title": "COMPANION MWG",
+          "buttons": [],
+          "inputs": [],
+          "tabs": []
+        },
+        {
+          "path": "/dashboard-original.html",
+          "title": "MWG Insight | Dashboard siêu thị",
+          "buttons": [
+            {
+              "id": "",
+              "text": "🏆\nThưởng\n›"
+            },
+            {
+              "id": "",
+              "text": "📈\nDoanh Thu\n›"
+            },
+            {
+              "id": "",
+              "text": "🎯\nThi đua\n›"
+            },
+            {
+              "id": "tram-nav",
+              "text": "🏅\nTrạm Thi Đua\n›"
+            },
+            {
+              "id": "snapshot-a4",
+              "text": "📸 Chụp báo cáo A4"
+            },
+            {
+              "id": "upload-all",
+              "text": "＋\nTải 3 file"
+            },
+            {
+              "id": "remove-data",
+              "text": "🗑\nXóa dữ liệu"
+            },
+            {
+              "id": "upload-current",
+              "text": "↥\nCập nhật tab này"
+            },
+            {
+              "id": "web-upload-start",
+              "text": "＋ Tải 3 file Excel"
+            },
+            {
+              "id": "",
+              "text": "Tổng hợp thưởng"
+            },
+            {
+              "id": "",
+              "text": "Danh sách giải"
+            },
+            {
+              "id": "",
+              "text": "Chi tiết theo ngành"
+            },
+            {
+              "id": "store-query-clear",
+              "text": "×"
+            },
+            {
+              "id": "clear-filters",
+              "text": "↻ Xóa tất cả bộ lọc"
+            },
+            {
+              "id": "export-csv",
+              "text": "↓ Xuất CSV"
+            },
+            {
+              "id": "page-prev",
+              "text": "←"
+            },
+            {
+              "id": "page-next",
+              "text": "→"
+            },
+            {
+              "id": "detail-close",
+              "text": "×"
+            }
+          ],
+          "inputs": [
+            {
+              "id": "region-filter",
+              "type": "select-one"
+            },
+            {
+              "id": "channel-filter",
+              "type": "select-one"
+            },
+            {
+              "id": "store-query",
+              "type": "text"
+            },
+            {
+              "id": "all-cols",
+              "type": "checkbox"
+            },
+            {
+              "id": "page-size",
+              "type": "select-one"
+            }
+          ],
+          "tabs": []
+        }
+      ],
+      "errors": [],
+      "failed": []
+    },
+    {
+      "path": "/thuong-sieu-thi/index.html",
+      "status": 200,
+      "frames": [
+        {
+          "path": "/thuong-sieu-thi/index.html",
+          "title": "COMPANION MWG",
+          "buttons": [],
+          "inputs": [],
+          "tabs": []
+        },
+        {
+          "path": "/dashboard-original.html",
+          "title": "MWG Insight | Dashboard siêu thị",
+          "buttons": [
+            {
+              "id": "",
+              "text": "🏆\nThưởng\n›"
+            },
+            {
+              "id": "",
+              "text": "📈\nDoanh Thu\n›"
+            },
+            {
+              "id": "",
+              "text": "🎯\nThi đua\n›"
+            },
+            {
+              "id": "tram-nav",
+              "text": "🏅\nTrạm Thi Đua\n›"
+            },
+            {
+              "id": "snapshot-a4",
+              "text": "📸 Chụp báo cáo A4"
+            },
+            {
+              "id": "upload-all",
+              "text": "＋\nTải 3 file"
+            },
+            {
+              "id": "remove-data",
+              "text": "🗑\nXóa dữ liệu"
+            },
+            {
+              "id": "upload-current",
+              "text": "↥\nCập nhật tab này"
+            },
+            {
+              "id": "web-upload-start",
+              "text": "＋ Tải 3 file Excel"
+            },
+            {
+              "id": "",
+              "text": "Tổng hợp thưởng"
+            },
+            {
+              "id": "",
+              "text": "Danh sách giải"
+            },
+            {
+              "id": "",
+              "text": "Chi tiết theo ngành"
+            },
+            {
+              "id": "store-query-clear",
+              "text": "×"
+            },
+            {
+              "id": "clear-filters",
+              "text": "↻ Xóa tất cả bộ lọc"
+            },
+            {
+              "id": "export-csv",
+              "text": "↓ Xuất CSV"
+            },
+            {
+              "id": "page-prev",
+              "text": "←"
+            },
+            {
+              "id": "page-next",
+              "text": "→"
+            },
+            {
+              "id": "detail-close",
+              "text": "×"
+            }
+          ],
+          "inputs": [
+            {
+              "id": "region-filter",
+              "type": "select-one"
+            },
+            {
+              "id": "channel-filter",
+              "type": "select-one"
+            },
+            {
+              "id": "store-query",
+              "type": "text"
+            },
+            {
+              "id": "all-cols",
+              "type": "checkbox"
+            },
+            {
+              "id": "page-size",
+              "type": "select-one"
+            }
+          ],
+          "tabs": []
+        }
+      ],
+      "errors": [],
+      "failed": []
+    },
+    {
+      "path": "/thuong-sieu-thi.html",
+      "status": 200,
+      "frames": [
+        {
+          "path": "/thuong-sieu-thi.html",
+          "title": "Thưởng Siêu Thị · MWG Insight",
+          "buttons": [],
+          "inputs": [
+            {
+              "id": "file",
+              "type": "file"
+            },
+            {
+              "id": "store",
+              "type": "select-one"
+            }
+          ],
+          "tabs": []
+        }
+      ],
+      "errors": [],
+      "failed": []
+    },
+    {
+      "path": "/tram-thi-dua/index.html",
+      "status": 200,
+      "frames": [
+        {
+          "path": "/tram-thi-dua/index.html",
+          "title": "COMPANION MWG",
+          "buttons": [],
+          "inputs": [],
+          "tabs": []
+        },
+        {
+          "path": "/dashboard-original.html",
+          "title": "MWG Insight | Dashboard siêu thị",
+          "buttons": [
+            {
+              "id": "",
+              "text": "🏆\nThưởng\n›"
+            },
+            {
+              "id": "",
+              "text": "📈\nDoanh Thu\n›"
+            },
+            {
+              "id": "",
+              "text": "🎯\nThi đua\n›"
+            },
+            {
+              "id": "tram-nav",
+              "text": "🏅\nTrạm Thi Đua\n›"
+            },
+            {
+              "id": "snapshot-a4",
+              "text": "📸 Chụp báo cáo A4"
+            },
+            {
+              "id": "upload-all",
+              "text": "＋\nTải 3 file"
+            },
+            {
+              "id": "remove-data",
+              "text": "🗑\nXóa dữ liệu"
+            },
+            {
+              "id": "upload-current",
+              "text": "↥\nCập nhật tab này"
+            },
+            {
+              "id": "web-upload-start",
+              "text": "＋ Tải 3 file Excel"
+            },
+            {
+              "id": "",
+              "text": "Tổng hợp thưởng"
+            },
+            {
+              "id": "",
+              "text": "Danh sách giải"
+            },
+            {
+              "id": "",
+              "text": "Chi tiết theo ngành"
+            },
+            {
+              "id": "store-query-clear",
+              "text": "×"
+            },
+            {
+              "id": "clear-filters",
+              "text": "↻ Xóa tất cả bộ lọc"
+            },
+            {
+              "id": "export-csv",
+              "text": "↓ Xuất CSV"
+            },
+            {
+              "id": "page-prev",
+              "text": "←"
+            },
+            {
+              "id": "page-next",
+              "text": "→"
+            },
+            {
+              "id": "detail-close",
+              "text": "×"
+            }
+          ],
+          "inputs": [
+            {
+              "id": "region-filter",
+              "type": "select-one"
+            },
+            {
+              "id": "channel-filter",
+              "type": "select-one"
+            },
+            {
+              "id": "store-query",
+              "type": "text"
+            },
+            {
+              "id": "all-cols",
+              "type": "checkbox"
+            },
+            {
+              "id": "page-size",
+              "type": "select-one"
+            }
+          ],
+          "tabs": []
+        }
+      ],
+      "errors": [],
+      "failed": []
+    },
+    {
+      "path": "/tram-thi-dua.html",
+      "status": 200,
+      "frames": [
+        {
+          "path": "/tram-thi-dua.html",
+          "title": "Trạm Thi Đua ĐMX",
+          "buttons": [
+            {
+              "id": "advToggle",
+              "text": "Tuỳ chỉnh ⚙"
+            }
+          ],
+          "inputs": [
+            {
+              "id": "fileToday",
+              "type": "file"
+            },
+            {
+              "id": "filePrev",
+              "type": "file"
+            },
+            {
+              "id": "storeName",
+              "type": "text"
+            }
+          ],
+          "tabs": []
+        }
+      ],
+      "errors": [],
+      "failed": []
+    }
+  ],
+  "tests": [
+    "Public guest can enter and reload synthetic inventory",
+    "Public audio plays",
+    "Public audio seek works"
+  ],
+  "media": {
+    "status": 206,
+    "type": "audio/mpeg",
+    "auth": false
+  },
+  "protected_read": {
+    "status": 401,
+    "auth": false
+  }
+}
