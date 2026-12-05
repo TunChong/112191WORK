@@ -29,7 +29,7 @@ def decrypt():
  data=AESGCM(derive(private,X25519PublicKey.from_public_bytes(raw[:32]))).decrypt(raw[32:44],raw[44:],CTX)
  with zipfile.ZipFile(io.BytesIO(data)) as z:
   manifest=json.loads(z.read('__manifest.json'))
-  assert len(manifest)==38 and set(z.namelist())==set(manifest)|{'__manifest.json'}
+  assert 38<=len(manifest)<=41 and set(z.namelist())==set(manifest)|{'__manifest.json'}
   site=pathlib.Path('site');site.mkdir(exist_ok=True)
   for name,sha in manifest.items():
    p=pathlib.PurePosixPath(name)

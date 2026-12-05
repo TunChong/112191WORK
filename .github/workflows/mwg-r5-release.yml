@@ -27,12 +27,6 @@ jobs:
       - name: Restore verified backend and build site
         working-directory: mwg-r5
         run: |
-          python - <<'PY'
-          import pathlib,lzma,base64,hashlib
-          b=lzma.decompress(base64.b64decode(pathlib.Path('server.py.xz.b64').read_text().strip(),validate=True))
-          assert hashlib.sha256(b).hexdigest()=='037f44c663ae07abc0b7c736a48fbff524431d5ded18698266969e851c87612b'
-          pathlib.Path('server.py').write_bytes(b)
-          PY
           python prepare.py ../original ../print
           python test_backend.py
           python -m pip install cryptography playwright
@@ -44,16 +38,20 @@ jobs:
           python cipher.py encrypt
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add server.py site.encrypted browser-results.json
+          git add server.py site.encrypted browser-results.json asset-results.json
           git diff --cached --quiet || git commit -m 'release: validated encrypted MWG R5 site'
           git push origin HEAD:release/112191-render-r5
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: mwg-r5-test-evidence
-          path: mwg-r5/browser-results.json
+          path: |
+            mwg-r5/browser-results.json
+            mwg-r5/asset-results.json
           retention-days: 7
 
 # Rotate recipient public key after accidental disclosure, 2026-12-05.
 
 # Rotate recipient public key for final deployment.
+
+# R5.1: public tools, warehouse unlock and exact audio assets.

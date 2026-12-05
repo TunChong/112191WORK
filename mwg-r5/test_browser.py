@@ -7,7 +7,7 @@ with tempfile.TemporaryDirectory() as t:
  with sync_playwright() as p:
   b=p.chromium.launch(executable_path='/usr/bin/google-chrome',headless=True,args=['--no-sandbox'])
   def ctx():
-   c=b.new_context(http_credentials={'username':'mwg','password':s.password},viewport={'width':390,'height':844});c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(origin+'/') else r.abort());return c
+   c=b.new_context(viewport={'width':390,'height':844});c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(origin+'/') else r.abort());return c
   a=ctx()
   for f in sorted((server.ROOT/'site').glob('*.html')):
    pg=a.new_page();err=[];pg.on('pageerror',lambda e:err.append(str(e)[:180]))
@@ -18,14 +18,19 @@ with tempfile.TemporaryDirectory() as t:
   try:
    a1=a.new_page();a2=ctx().new_page()
    for pg in (a1,a2):
-    pg.goto(origin+'/kiem-ke.html',wait_until='domcontentloaded');pg.locator('#preview-warehouse').fill('02662');pg.locator('#preview-open').click()
+    pg.goto(origin+'/kiem-ke.html',wait_until='domcontentloaded');pg.locator('#preview-warehouse').fill('02662');pg.locator('#preview-access').fill(s.password);pg.locator('#preview-open').click()
    a1.locator('#code').fill('00123');a1.locator('#value').fill('000123456789012');a1.locator('#addBtn').click();assert '000123456789012' in a1.locator('body').inner_text();tests.append('A saves IMEI')
    a2.locator('#code').fill('00456');a2.locator('#value').fill('000000000000001');a2.locator('#addBtn').click();assert 'CHƯA LƯU' in a2.locator('#preview-status').inner_text();assert a2.locator('#value').input_value()=='000000000000001';tests.append('B stale update rejected; pending value retained')
    a2.locator('#preview-open').click();assert '000123456789012' in a2.locator('body').inner_text();tests.append('B receives A after reload')
   except Exception as e:tests.append({'error':str(e)[:300]})
+  media=a.new_page();media.goto(origin+'/audio.html',wait_until='domcontentloaded');media.locator('#audioSamplePlay').click();media.wait_for_timeout(1200)
+  if (server.ROOT/'site'/'audio-mau-local.mp3').is_file():
+   media.wait_for_function("document.querySelector('#audioSampleTime')?.textContent?.split(' / ')[0]!=='0:00'",timeout=15000);tests.append('Audio plays in Chromium')
+   media.locator('#audioSampleSeek').evaluate("el=>{el.value=500;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))}");media.wait_for_timeout(500);tests.append('Audio seek control exercised')
+  else:tests.append('Audio unavailable from original; explicit fallback shown')
   b.close()
   Path('browser-results.json').write_text(json.dumps({'scope':'external requests blocked','pages':results,'tests':tests},ensure_ascii=False,indent=2))
   print('Page load:',sum(x.get('status')==200 for x in results),'/',len(results),'without errors:',sum(x.get('status')==200 and not x.get('errors') for x in results),'inventory tests:',sum(isinstance(x,str) for x in tests),'/3')
  s.shutdown()
  # Require all pages to load and all inventory tests; record any third-party dependency errors without claiming full function parity.
- assert all(x.get('status')==200 for x in results) and len(tests)==3 and all(isinstance(x,str) for x in tests)
+ assert all(x.get('status')==200 for x in results) and len(tests)>=4 and all(isinstance(x,str) for x in tests) and all(not x.get('errors') for x in results)

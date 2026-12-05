@@ -13,7 +13,7 @@ class Tests(unittest.TestCase):
   try:
    with urllib.request.urlopen(r,timeout=5) as f:return f.status,json.loads(f.read()) if f.headers.get_content_type()=='application/json' else f.read()
   except urllib.error.HTTPError as e:return e.code,json.loads(e.read()) if e.headers.get_content_type()=='application/json' else b''
- def test_auth(self):self.assertEqual(self.req('/api/warehouse/02662',auth=False)[0],401);self.assertEqual(self.req('/',auth=False)[0],401)
+ def test_auth(self):self.assertEqual(self.req('/api/warehouse/02662',auth=False)[0],401);self.assertEqual(self.req('/',auth=False)[0],200);self.assertEqual(self.req('/api/warehouse/02662',auth=False)[0],401)
  def test_conflict_and_separate(self):
   p='/api/warehouse/02662';a=self.req(p)[1];b=self.req(p)[1];a['snapshot']['imei']['stock']=[{'code':'00123','value':'000123456789012'}];self.assertEqual(self.req(p,a)[0],200);self.assertEqual(self.req(p,b)[0],409);self.assertEqual(self.req(p)[1]['snapshot']['imei']['stock'][0]['value'],'000123456789012');self.assertEqual(self.req('/api/warehouse/02663')[1]['rev'],0)
   a=self.req(p)[1];a['snapshot']['stockNames']={'00123':'Máy lọc nước'};self.assertEqual(self.req(p,a)[0],200)
@@ -35,9 +35,9 @@ class Tests(unittest.TestCase):
    with self.assertRaises(ValueError):server.fetch('https://www.dienmayxanh.com/a',server.PRODUCT,1024)
  def test_static(self):
   for f in (server.ROOT/'site').rglob('*.html'):self.assertEqual(self.req('/'+str(f.relative_to(server.ROOT/'site')))[0],200)
- def test_health(self):self.assertEqual(self.req('/healthz',auth=False),(200,{'status':'ok','version':'R5'}))
+ def test_health(self):self.assertEqual(self.req('/healthz',auth=False),(200,{'status':'ok','version':'R5.1'}))
  def test_proxy_https(self):
-  self.s.managed_proxy=True;self.assertEqual(self.req('/')[0],403);self.assertEqual(self.req('/',headers={'X-Forwarded-Proto':'https'})[0],200)
+  self.s.managed_proxy=True;self.assertEqual(self.req('/')[0],403);self.assertEqual(self.req('/',auth=False,headers={'X-Forwarded-Proto':'https'})[0],200)
  def test_no_ephemeral_hosted_db(self):
   with patch.dict(os.environ,{'RENDER':'true','MWG_MANAGED_PROXY':'1','MWG_BIND':'0.0.0.0','MWG_PASSWORD':'test-only-password-at-least-20'},clear=True),patch.object(server,'DATABASE_URL',''):
    with self.assertRaisesRegex(SystemExit,'durable DATABASE_URL'):server.main()

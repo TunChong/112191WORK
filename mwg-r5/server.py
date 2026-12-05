@@ -1,5 +1,6 @@
 """Independent MWG server. Python 3.10+, standard library only."""
-import base64, hmac, hashlib, html, http.client, ipaddress, json, os, re, secrets, socket, sqlite3, ssl
+import base64, hmac, hashlib, html, http.client, ipaddress, json, os, re, secrets, socket, sqlite3, ssl, threading, time
+from collections import deque
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from html.parser import HTMLParser
 from pathlib import Path
@@ -11,6 +12,16 @@ DB=Path(os.environ.get('MWG_DB',str(ROOT/'private'/'warehouse.sqlite3')))
 PRODUCT={'dienmayxanh.com','www.dienmayxanh.com','thegioididong.com','www.thegioididong.com'}
 IMAGE=PRODUCT|{'cdn.tgdd.vn','cdn.tgdd.com.vn','cdn.dienmayxanh.com','cdn.thegioididong.com'}
 MAX_BODY=8_000_000
+QUOTE_LOCK=threading.Lock()
+QUOTE_SLOTS=threading.BoundedSemaphore(3)
+QUOTE_TIMES=deque()
+
+def quote_allow():
+    with QUOTE_LOCK:
+        now=time.monotonic()
+        while QUOTE_TIMES and now-QUOTE_TIMES[0]>=60:QUOTE_TIMES.popleft()
+        if len(QUOTE_TIMES)>=45:return False
+        QUOTE_TIMES.append(now);return True
 CSP="connect-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com https://tessdata.projectnaptha.com https://www.jsdelivr.com https://fonts.googleapis.com https://fonts.gstatic.com; form-action 'self'; frame-src 'self' blob: data:; object-src 'none'"
 def _connect():
     DB.parent.mkdir(parents=True,exist_ok=True)
@@ -175,31 +186,69 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header('X-Content-Type-Options','nosniff');self.send_header('X-Frame-Options','SAMEORIGIN');self.send_header('X-Robots-Tag','noindex, nofollow');self.send_header('Referrer-Policy','no-referrer');self.send_header('Content-Security-Policy',CSP);self.send_header('Cache-Control','no-store');super().end_headers()
     def json(self,obj,status=200):
         data=json.dumps(obj,ensure_ascii=False).encode();self.send_response(status);self.send_header('Content-Type','application/json; charset=utf-8');self.send_header('Content-Length',str(len(data)));self.end_headers();self.wfile.write(data)
-    def auth(self):
+    def secure(self):
         if getattr(self.server,'managed_proxy',False) and self.headers.get('X-Forwarded-Proto','').lower()!='https':
             self.send_error(403,'HTTPS required');return False
+        return True
+    def auth(self):
         expected='Basic '+base64.b64encode(('mwg:'+self.server.password).encode()).decode()
-        if hmac.compare_digest(self.headers.get('Authorization',''),expected):return True
-        self.send_response(401);self.send_header('WWW-Authenticate','Basic realm="MWG independent", charset="UTF-8"');self.end_headers();return False
+        supplied=self.headers.get('X-MWG-Access','')
+        if hmac.compare_digest(supplied.encode(),self.server.password.encode()) or hmac.compare_digest(self.headers.get('Authorization',''),expected):return True
+        self.json({'error':'Cần mật khẩu mở kho để truy cập dữ liệu.'},401);return False
+    def sample_media(self,head=False):
+        f=ROOT/'site'/'audio-mau-local.mp3'
+        if not f.is_file():return self.send_error(404)
+        size=f.stat().st_size;first,last=0,size-1;status=200
+        rng=self.headers.get('Range')
+        if rng:
+            m=re.fullmatch(r'bytes=(\d*)-(\d*)',rng)
+            if not m or not any(m.groups()):
+                self.send_response(416);self.send_header('Content-Range',f'bytes */{size}');self.end_headers();return
+            a,b=m.groups()
+            if a:first=int(a);last=min(int(b),size-1) if b else size-1
+            else:first=max(0,size-int(b))
+            if first>last or first>=size:
+                self.send_response(416);self.send_header('Content-Range',f'bytes */{size}');self.end_headers();return
+            status=206
+        self.send_response(status);self.send_header('Content-Type','audio/mpeg');self.send_header('Accept-Ranges','bytes');self.send_header('Content-Length',str(last-first+1))
+        if status==206:self.send_header('Content-Range',f'bytes {first}-{last}/{size}')
+        self.end_headers()
+        if not head:
+            with f.open('rb') as src:
+                src.seek(first);remaining=last-first+1
+                while remaining:
+                    chunk=src.read(min(65536,remaining))
+                    if not chunk:break
+                    self.wfile.write(chunk);remaining-=len(chunk)
     def warehouse(self,p):
         m=re.fullmatch(r'/api/warehouse/(\d{1,12})',p);return m.group(1) if m else None
     def do_HEAD(self):
-        if self.auth():super().do_HEAD()
+        if not self.secure():return
+        p=urlsplit(self.path)
+        if p.path=='/audio-mau-local.mp3':return self.sample_media(head=True)
+        if p.path.startswith('/api/'):return self.send_error(405)
+        return super().do_HEAD()
     def do_GET(self):
-        if self.path=='/healthz':return self.json({'status':'ok','version':'R5'})
-        if not self.auth():return
+        if self.path=='/healthz':return self.json({'status':'ok','version':'R5.1'})
+        if not self.secure():return
         p=urlsplit(self.path);code=self.warehouse(p.path)
         try:
-            if code:return self.json(read(code))
+            if p.path=='/audio-mau-local.mp3':return self.sample_media()
+            if code:
+                if not self.auth():return
+                return self.json(read(code))
             if p.path=='/api/quote-data':
-                q=parse_qs(p.query);kind=q.get('kind',[''])[0];url=q.get('url',[''])[0]
-                if kind=='product':
-                    u,ct,d=fetch(url,PRODUCT,4_000_000)
-                    if ct!='text/html':raise ValueError('Nguồn không phải trang sản phẩm')
-                    return self.json(parse_product(u,d))
-                if kind=='image':
-                    _,ct,d=fetch(url,IMAGE,4_000_000);typ=image_type(d,ct);return self.json({'ok':True,'data_url':'data:'+typ+';base64,'+base64.b64encode(d).decode()})
-                raise ValueError('Loại truy vấn không hỗ trợ')
+                if not quote_allow() or not QUOTE_SLOTS.acquire(blocking=False):return self.json({'error':'Tạm thời quá nhiều yêu cầu báo giá. Thử lại sau.'},429)
+                try:
+                    q=parse_qs(p.query);kind=q.get('kind',[''])[0];url=q.get('url',[''])[0]
+                    if kind=='product':
+                        u,ct,d=fetch(url,PRODUCT,4_000_000)
+                        if ct!='text/html':raise ValueError('Nguồn không phải trang sản phẩm')
+                        return self.json(parse_product(u,d))
+                    if kind=='image':
+                        _,ct,d=fetch(url,IMAGE,4_000_000);typ=image_type(d,ct);return self.json({'ok':True,'data_url':'data:'+typ+';base64,'+base64.b64encode(d).decode()})
+                    raise ValueError('Loại truy vấn không hỗ trợ')
+                finally:QUOTE_SLOTS.release()
             if p.path.startswith('/api/'):return self.json({'error':'Không tìm thấy API'},404)
             return super().do_GET()
         except ValueError as e:return self.json({'error':str(e)},400)
@@ -208,7 +257,7 @@ class Handler(SimpleHTTPRequestHandler):
             if is_db_error(e):return self.json({'error':'Cơ sở dữ liệu tạm thời không phản hồi'},503)
             raise
     def do_PUT(self):
-        if not self.auth():return
+        if not self.secure() or not self.auth():return
         code=self.warehouse(urlsplit(self.path).path)
         if not code:return self.json({'error':'Không tìm thấy API'},404)
         if self.headers.get('Origin') and urlsplit(self.headers['Origin']).netloc!=self.headers.get('Host'):return self.json({'error':'Origin không hợp lệ'},403)
