@@ -27,6 +27,7 @@ jobs:
       - name: Restore verified backend and build site
         working-directory: mwg-r5
         run: |
+          python -m pip install mutagen==1.47.0
           python prepare.py ../original ../print
           python test_backend.py
           python -m pip install cryptography playwright
@@ -55,3 +56,5 @@ jobs:
 # Rotate recipient public key for final deployment.
 
 # R5.1: public tools, warehouse unlock and exact audio assets.
+
+# R5.1: validate MP3 with pinned Python metadata reader instead of external ffprobe.

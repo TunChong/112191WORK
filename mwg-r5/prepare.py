@@ -25,7 +25,8 @@ for f in site.rglob('*.html'):
   s=s.replace("rowsNow().splice(0);save();clearEntry();render();notify('Đã xóa dữ liệu mục này.')","rowsNow().splice(0);const ok=save();clearEntry();render();notify(ok?'Đã xóa dữ liệu mục này.':'CHƯA XÓA: kiểm tra trạng thái kho.',!ok)")
  f.write_text(s)
 # Recover only the specific same-origin resources referenced by the original public Audio tool.
-import urllib.request as u, urllib.parse as up, subprocess
+import urllib.request as u, urllib.parse as up
+from mutagen.mp3 import MP3
 class SameOrigin(u.HTTPRedirectHandler):
  def redirect_request(self,req,fp,code,msg,headers,newurl):
   if up.urlsplit(newurl).netloc!='mwg-insight-dashboard.vercel.app':raise ValueError('Unexpected redirect')
@@ -43,7 +44,7 @@ for name,limit in [('audio-mau-local.mp3',12_000_000),('line-qr-tunchongdei.png'
   if name.endswith('.mp3'):
    assert ct in ('audio/mpeg','audio/mp3','application/octet-stream') and (data.startswith(b'ID3') or data[0]==255 and data[1]&224==224)
    f.write_bytes(data)
-   dur=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','default=noprint_wrappers=1:nokey=1',str(f)],text=True).strip())
+   dur=float(MP3(f).info.length)
    assert 1<dur<600
    assets[name]={'available':True,'bytes':len(data),'duration':dur,'sha256':hashlib.sha256(data).hexdigest()}
   else:

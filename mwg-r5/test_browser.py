@@ -26,7 +26,7 @@ with tempfile.TemporaryDirectory() as t:
   media=a.new_page();media.goto(origin+'/audio.html',wait_until='domcontentloaded');media.locator('#audioSamplePlay').click();media.wait_for_timeout(1200)
   if (server.ROOT/'site'/'audio-mau-local.mp3').is_file():
    media.wait_for_function("document.querySelector('#audioSampleTime')?.textContent?.split(' / ')[0]!=='0:00'",timeout=15000);tests.append('Audio plays in Chromium')
-   media.locator('#audioSampleSeek').evaluate("el=>{el.value=500;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))}");media.wait_for_timeout(500);tests.append('Audio seek control exercised')
+   media.locator('#audioSampleSeek').evaluate("el=>{el.value=500;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))}");media.wait_for_timeout(800);assert int(media.locator('#audioSampleTime').inner_text().split(' / ')[0].split(':')[0])*60+int(media.locator('#audioSampleTime').inner_text().split(' / ')[0].split(':')[1])>=10,'seek did not move playback';tests.append('Audio seek confirmed')
   else:tests.append('Audio unavailable from original; explicit fallback shown')
   b.close()
   Path('browser-results.json').write_text(json.dumps({'scope':'external requests blocked','pages':results,'tests':tests},ensure_ascii=False,indent=2))
