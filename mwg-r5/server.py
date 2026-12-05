@@ -15,6 +15,20 @@ MAX_BODY=8_000_000
 QUOTE_LOCK=threading.Lock()
 QUOTE_SLOTS=threading.BoundedSemaphore(3)
 QUOTE_TIMES=deque()
+AUTH_LOCK=threading.Lock()
+AUTH_FAILURES={}
+
+def auth_limited(ip,failed=False,success=False):
+    with AUTH_LOCK:
+        now=time.monotonic()
+        for k in list(AUTH_FAILURES):
+            if now-AUTH_FAILURES[k][1]>300:del AUTH_FAILURES[k]
+        n,t=AUTH_FAILURES.get(ip,(0,now))
+        if success:AUTH_FAILURES.pop(ip,None);return False
+        if failed:
+            if len(AUTH_FAILURES)<4096 or ip in AUTH_FAILURES:AUTH_FAILURES[ip]=(n+1,now)
+        return n>=15
+
 
 def quote_allow():
     with QUOTE_LOCK:
@@ -194,7 +208,8 @@ class Handler(SimpleHTTPRequestHandler):
         expected='Basic '+base64.b64encode(('mwg:'+self.server.password).encode()).decode()
         supplied=self.headers.get('X-MWG-Access','')
         if hmac.compare_digest(supplied.encode(),self.server.password.encode()) or hmac.compare_digest(self.headers.get('Authorization',''),expected):return True
-        self.json({'error':'Cần mật khẩu mở kho để truy cập dữ liệu.'},401);return False
+        if auth_limited(self.client_address[0],failed=True):self.json({'error':'Quá nhiều yêu cầu không hợp lệ.'},429);return False
+        self.json({'error':'Chỉ quản trị viên được truy cập dữ liệu kho chung.'},401);return False
     def sample_media(self,head=False):
         f=ROOT/'site'/'audio-mau-local.mp3'
         if not f.is_file():return self.send_error(404)
@@ -229,7 +244,7 @@ class Handler(SimpleHTTPRequestHandler):
         if p.path.startswith('/api/'):return self.send_error(405)
         return super().do_HEAD()
     def do_GET(self):
-        if self.path=='/healthz':return self.json({'status':'ok','version':'R5.1'})
+        if self.path=='/healthz':return self.json({'status':'ok','version':'R5.2'})
         if not self.secure():return
         p=urlsplit(self.path);code=self.warehouse(p.path)
         try:

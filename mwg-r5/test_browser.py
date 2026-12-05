@@ -16,9 +16,14 @@ with tempfile.TemporaryDirectory() as t:
    pg.close()
   tests=[]
   try:
+   guest=ctx();g=guest.new_page();g.goto(origin+'/kiem-ke.html',wait_until='domcontentloaded');g.locator('#code').fill('00987');g.locator('#value').fill('000987654321000');g.locator('#addBtn').click();assert '000987654321000' in g.locator('body').inner_text();tests.append('Guest can use inventory without password')
+   g.reload(wait_until='domcontentloaded');assert '000987654321000' in g.locator('body').inner_text();tests.append('Guest personal inventory persists locally')
+   g2=ctx().new_page();g2.goto(origin+'/kiem-ke.html',wait_until='domcontentloaded');assert '000987654321000' not in g2.locator('body').inner_text();tests.append('Separate visitors cannot see each other inventory')
+   assert g.evaluate("async()=>{let r=await fetch('/api/warehouse/02662',{method:'PUT',headers:{'Content-Type':'application/json','X-MWG-Request':'warehouse-v1'},body:JSON.stringify({rev:0,snapshot:{imei:{stock:[],scan:[]},qty:{stock:[],scan:[]},active:{imei:[],qty:[]}}})});return r.status}")==401;tests.append('Guest cannot write shared warehouse')
+
    a1=a.new_page();a2=ctx().new_page()
    for pg in (a1,a2):
-    pg.goto(origin+'/kiem-ke.html',wait_until='domcontentloaded');pg.locator('#preview-warehouse').fill('02662');pg.locator('#preview-access').fill(s.password);pg.locator('#preview-open').click()
+    pg.goto(origin+'/kiem-ke.html',wait_until='domcontentloaded');pg.locator('#preview-admin summary').click();pg.locator('#preview-warehouse').fill('02662');pg.locator('#preview-access').fill(s.password);pg.locator('#preview-open').click()
    a1.locator('#code').fill('00123');a1.locator('#value').fill('000123456789012');a1.locator('#addBtn').click();assert '000123456789012' in a1.locator('body').inner_text();tests.append('A saves IMEI')
    a2.locator('#code').fill('00456');a2.locator('#value').fill('000000000000001');a2.locator('#addBtn').click();assert 'CHƯA LƯU' in a2.locator('#preview-status').inner_text();assert a2.locator('#value').input_value()=='000000000000001';tests.append('B stale update rejected; pending value retained')
    a2.locator('#preview-open').click();assert '000123456789012' in a2.locator('body').inner_text();tests.append('B receives A after reload')
@@ -33,4 +38,4 @@ with tempfile.TemporaryDirectory() as t:
   print('Page load:',sum(x.get('status')==200 for x in results),'/',len(results),'without errors:',sum(x.get('status')==200 and not x.get('errors') for x in results),'inventory tests:',sum(isinstance(x,str) for x in tests),'/3')
  s.shutdown()
  # Require all pages to load and all inventory tests; record any third-party dependency errors without claiming full function parity.
- assert all(x.get('status')==200 for x in results) and len(tests)>=4 and all(isinstance(x,str) for x in tests) and all(not x.get('errors') for x in results)
+ assert all(x.get('status')==200 for x in results) and len(tests)>=9 and all(isinstance(x,str) for x in tests) and all(not x.get('errors') for x in results)

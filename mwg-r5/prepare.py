@@ -14,10 +14,8 @@ shutil.copyfile('warehouse.js',site/'mwg-warehouse-sync.js')
 CSP="connect-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com https://tessdata.projectnaptha.com https://www.jsdelivr.com https://fonts.googleapis.com https://fonts.gstatic.com; form-action 'self'; frame-src 'self' blob: data:; object-src 'none'"
 for f in site.rglob('*.html'):
  s=f.read_text(); s,n=re.subn(r'(?i)<head(?:\s[^>]*)?>',lambda m:m.group(0)+'<meta http-equiv="Content-Security-Policy" content="'+CSP+'">'+('<base href="/">' if f.parent!=site else ''),s,count=1);assert n==1,f
- if f.name=='index.html' and f.parent.name!='gvgs-hang-tuan':
-  s,n=re.subn(r'(?i)<body(?:\s[^>]*)?>',lambda m:m.group(0)+'<div style="background:#fff3cd;color:#713f12;padding:5px 10px;font:600 12px system-ui;text-align:center" class="mwg-preview-label">MWG INSIGHT · Máy chủ riêng · Dữ liệu mới</div>',s,count=1);assert n==1,f
  if f.name=='kiem-ke.html':
-  s=s.replace('Dữ liệu kiểm kê lưu cục bộ trên trình duyệt này, không đồng bộ giữa thiết bị.','Dữ liệu kiểm kê đồng bộ trên máy chủ riêng theo mã kho.')
+  s=s.replace('Dữ liệu kiểm kê lưu cục bộ trên trình duyệt này, không đồng bộ giữa thiết bị.','Kiểm kê cá nhân lưu trên trình duyệt. Quản trị viên có thể mở kho chung.')
   s=s.replace("href='https://mwg-insight-dashboard.vercel.app/'","href='/'")
   s=s.replace("else ok=addRows([r]);clearEntry();","else ok=addRows([r]);if(!ok){render();notify('CHƯA LƯU. Sao chép dữ liệu nhập trước khi tải lại kho.',true);return}clearEntry();")
   s=s.replace("const ok=addRows(newRows);$('paste').value='';","const ok=addRows(newRows);if(!ok){render();notify('CHƯA LƯU. Sao chép dữ liệu trước khi tải lại kho.',true);return}$('paste').value='';")
