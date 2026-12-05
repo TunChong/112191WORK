@@ -1,0 +1,31 @@
+import tempfile,threading,json,sys,os
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+import server
+with tempfile.TemporaryDirectory() as t:
+ server.DB=Path(t)/'db.sqlite';s=server.ThreadingHTTPServer(('127.0.0.1',0),server.Handler);s.password='test-only-not-production-password';threading.Thread(target=s.serve_forever,daemon=True).start();origin=f'http://127.0.0.1:{s.server_port}'; results=[]
+ with sync_playwright() as p:
+  b=p.chromium.launch(executable_path='/usr/bin/google-chrome',headless=True,args=['--no-sandbox'])
+  def ctx():
+   c=b.new_context(http_credentials={'username':'mwg','password':s.password},viewport={'width':390,'height':844});c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(origin+'/') else r.abort());return c
+  a=ctx()
+  for f in sorted((server.ROOT/'site').glob('*.html')):
+   pg=a.new_page();err=[];pg.on('pageerror',lambda e:err.append(str(e)[:180]))
+   try:r=pg.goto(origin+'/'+f.name,wait_until='domcontentloaded',timeout=12000);pg.wait_for_timeout(350);results.append({'page':f.name,'status':r.status,'errors':err,'title':pg.title()})
+   except Exception as e:results.append({'page':f.name,'error':str(e)[:220]})
+   pg.close()
+  tests=[]
+  try:
+   a1=a.new_page();a2=ctx().new_page()
+   for pg in (a1,a2):
+    pg.goto(origin+'/kiem-ke.html',wait_until='domcontentloaded');pg.locator('#preview-warehouse').fill('02662');pg.locator('#preview-open').click()
+   a1.locator('#code').fill('00123');a1.locator('#value').fill('000123456789012');a1.locator('#addBtn').click();assert '000123456789012' in a1.locator('body').inner_text();tests.append('A saves IMEI')
+   a2.locator('#code').fill('00456');a2.locator('#value').fill('000000000000001');a2.locator('#addBtn').click();assert 'CHƯA LƯU' in a2.locator('#preview-status').inner_text();assert a2.locator('#value').input_value()=='000000000000001';tests.append('B stale update rejected; pending value retained')
+   a2.locator('#preview-open').click();assert '000123456789012' in a2.locator('body').inner_text();tests.append('B receives A after reload')
+  except Exception as e:tests.append({'error':str(e)[:300]})
+  b.close()
+  Path('browser-results.json').write_text(json.dumps({'scope':'external requests blocked','pages':results,'tests':tests},ensure_ascii=False,indent=2))
+  print('Page load:',sum(x.get('status')==200 for x in results),'/',len(results),'without errors:',sum(x.get('status')==200 and not x.get('errors') for x in results),'inventory tests:',sum(isinstance(x,str) for x in tests),'/3')
+ s.shutdown()
+ # Require all pages to load and all inventory tests; record any third-party dependency errors without claiming full function parity.
+ assert all(x.get('status')==200 for x in results) and len(tests)==3 and all(isinstance(x,str) for x in tests)

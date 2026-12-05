@@ -1,0 +1,15 @@
+(()=>{
+'use strict';
+const clone=x=>JSON.parse(JSON.stringify(x)), blank=()=>({imei:{stock:[],scan:[]},qty:{stock:[],scan:[]},active:{imei:[],qty:[]}});
+let room='',rev=0,last=blank(),blocked=true;
+const bar=document.createElement('section');bar.style.cssText='padding:12px;margin:12px 0;border:1px solid #94a3b8;border-radius:12px;background:#eff6ff;color:#172554;display:flex;gap:10px;align-items:center;flex-wrap:wrap';
+bar.innerHTML='<strong>KHO ĐỒNG BỘ MÁY CHỦ RIÊNG</strong><label>Mã kho <input id="preview-warehouse" inputmode="numeric" maxlength="12" autocomplete="off"></label><button type="button" id="preview-open">Mở / tải lại kho</button><button type="button" id="preview-export">Sao lưu JSON</button><span id="preview-status" role="status"></span>';
+$('mainTabs').before(bar);const $p=id=>document.getElementById(id),say=t=>$p('preview-status').textContent=t;
+function req(method,code,body){const x=new XMLHttpRequest();x.open(method,'/api/warehouse/'+encodeURIComponent(code),false);if(body){x.setRequestHeader('Content-Type','application/json');x.setRequestHeader('X-MWG-Request','warehouse-v1')}x.send(body?JSON.stringify(body):null);let d;try{d=JSON.parse(x.responseText)}catch{throw Error('Máy chủ không trả JSON')}if(x.status!==200)throw Error(d.error||'HTTP '+x.status);return d}
+function open(){const id=$p('preview-warehouse').value.trim();if(!/^\d{1,12}$/.test(id)){say('Nhập mã kho gồm 1–12 chữ số.');return}try{const d=req('GET',id);room=id;rev=d.rev;state=clone(d.snapshot);last=clone(state);blocked=false;localStorage.setItem('mwg.r3.current',id);clearEntry();page=0;render();say('Kho '+room+' · phiên bản '+rev)}catch(e){blocked=true;say('Không mở được kho: '+e.message)}}
+function save(){if(!room||blocked){state=clone(last);say('Chưa kết nối hoặc xung đột. Mở / tải lại kho.');return false}try{const d=req('PUT',room,{rev,snapshot:state});rev=d.rev;last=clone(d.snapshot);say('Đã đồng bộ kho '+room+' · phiên bản '+rev);return true}catch(e){state=clone(last);blocked=true;say('CHƯA LƯU: '+e.message+' Bấm Mở / tải lại kho.');return false}}
+window.MWGWarehouse={save,ready:()=>!!room&&!blocked,code:()=>room};$p('preview-open').onclick=open;
+$p('preview-export').onclick=()=>{if(!room){say('Hãy mở kho trước.');return}const u=URL.createObjectURL(new Blob([JSON.stringify({code:room,rev,snapshot:last},null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='MWG-kho-'+room+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+state=blank();render();try{const id=localStorage.getItem('mwg.r3.current');if(id){$p('preview-warehouse').value=id;open()}}catch(e){say(e.message)}
+setInterval(()=>{if(!room||blocked||edit>=0||document.visibilityState!=='visible'||['code','value','paste','preview-warehouse'].includes(document.activeElement?.id)||$('code').value||$('value').value||$('paste').value)return;try{const d=req('GET',room);if(d.rev!==rev){rev=d.rev;state=clone(d.snapshot);last=clone(state);render();say('Đã nhận dữ liệu kho '+room+' · phiên bản '+rev)}}catch(e){say('Mất kết nối, chưa nhận dữ liệu mới.')}},30000);
+})();

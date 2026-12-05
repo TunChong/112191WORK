@@ -1,0 +1,2 @@
+# MWG R5 isolated preview
+Verified original public frontend plus repaired independent inventory backend. Site assets encrypted at rest in the public Git repository. Render uses secret environment variables MWG_BUNDLE_KEY, MWG_PASSWORD, DATABASE_URL. No legacy credentials or data. Do not use real employee/inventory data until acceptance and access review. Build: cd mwg-r5 && pip install -r requirements.txt && python cipher.py decrypt. Start: cd mwg-r5 && python server.py. Free preview only.

@@ -1,0 +1,55 @@
+name: Build encrypted R5 release
+on:
+  push:
+    branches: [release/112191-render-r5]
+    paths: ['.github/workflows/mwg-r5-release.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: mwg-insight-original-20261205
+          run-id: 47487466108
+          github-token: ${{ github.token }}
+          path: original
+      - uses: actions/download-artifact@v4
+        with:
+          name: mwg-print-verified-20261205
+          run-id: 47492479773
+          github-token: ${{ github.token }}
+          path: print
+      - name: Restore verified backend and build site
+        working-directory: mwg-r5
+        run: |
+          python - <<'PY'
+          import pathlib,lzma,base64,hashlib
+          b=lzma.decompress(base64.b64decode(pathlib.Path('server.py.xz.b64').read_text().strip(),validate=True))
+          assert hashlib.sha256(b).hexdigest()=='037f44c663ae07abc0b7c736a48fbff524431d5ded18698266969e851c87612b'
+          pathlib.Path('server.py').write_bytes(b)
+          PY
+          python prepare.py ../original ../print
+          python test_backend.py
+          python -m pip install cryptography playwright
+          python -m py_compile server.py
+          python test_browser.py
+      - name: Encrypt assets and commit only tested release files
+        working-directory: mwg-r5
+        run: |
+          python cipher.py encrypt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add server.py site.encrypted browser-results.json
+          git diff --cached --quiet || git commit -m 'release: validated encrypted MWG R5 site'
+          git push origin HEAD:release/112191-render-r5
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mwg-r5-test-evidence
+          path: mwg-r5/browser-results.json
+          retention-days: 7
