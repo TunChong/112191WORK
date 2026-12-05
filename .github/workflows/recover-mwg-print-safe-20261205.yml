@@ -1,0 +1,94 @@
+name: Recover MWG Insight print asset with credential redaction
+on:
+  push:
+    branches: [recovery/vercel-public-assets-20261205]
+    paths: ['.github/workflows/recover-mwg-print-safe-20261205.yml']
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Collect public static assets without authentication
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request as u, urllib.parse as p, re, json, hashlib, pathlib, collections, posixpath
+          from html.parser import HTMLParser
+          hosts = ['mwg-insight-dashboard.vercel.app']
+          root = pathlib.Path('public-recovery')
+          root.mkdir()
+          report=[]
+          class Redirect(u.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  if p.urlsplit(newurl).netloc != p.urlsplit(req.full_url).netloc:
+                      raise ValueError('cross-origin redirect blocked')
+                  return super().redirect_request(req, fp, code, msg, headers, newurl)
+          opener=u.build_opener(Redirect())
+          class Parser(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.links=[]
+              def handle_starttag(self, tag, attrs):
+                  a=dict(attrs)
+                  if tag in ('script','img','source','iframe') and a.get('src'): self.links.append(a['src'])
+                  if tag=='link' and a.get('href') and any(x in a.get('rel','') for x in ('stylesheet','icon','manifest','preload','modulepreload')): self.links.append(a['href'])
+                  if tag=='a' and a.get('href'): self.links.append(a['href'])
+                  if tag=='iframe' and a.get('data-src'): self.links.append(a['data-src'])
+          public_ext={'.html','.htm','.js','.mjs','.css','.png','.jpg','.jpeg','.svg','.webp','.ico','.woff','.woff2','.ttf','.webmanifest'}
+          known_slugs={'popup-khuyen-mai','kiem-ke','gvgs-hang-tuan','code-phan-ca','loc-file','thiet-ke-in-an','form-mln','in-quat-may','bao-gia','checklist-cong-viec','tram-thi-dua','thuong-sieu-thi','thu-audio'}
+          secret=re.compile(rb'(?i)(sb_secret_[a-z0-9_-]{10,}|sk-proj-[a-z0-9_-]{15,}|-----BEGIN (?:RSA |EC )?PRIVATE KEY-----|gh[pousr]_[a-z0-9]{20,}|AKIA[A-Z0-9]{16})')
+          for host in hosts:
+              origin='https://'+host
+              seeds=['/thiet-ke-in-an.html']
+              # no extra route guesses
+              queue=collections.deque(origin+x for x in seeds); seen=set(); total=0
+              while queue and len(seen)<30 and total<25_000_000:
+                  url=queue.popleft()
+                  if url in seen: continue
+                  seen.add(url); row={'url':url}; report.append(row)
+                  try:
+                      r=opener.open(u.Request(url,headers={'User-Agent':'Public frontend preservation/1.0','Accept':'text/html,application/javascript,text/css,image/*,*/*;q=0.5'}),timeout=8)
+                      ct=r.headers.get_content_type()
+                      data=r.read(3_000_001); r.close()
+                      row.update(http=200,content_type=ct,bytes=len(data))
+                      if len(data)>3_000_000: raise ValueError('size limit')
+                      if not (ct.startswith(('text/html','text/css','text/javascript','application/javascript','image/','font/')) or ct in ('application/manifest+json','application/x-javascript','application/font-woff','application/octet-stream')): raise ValueError('not a public frontend asset')
+                      if secret.search(data):
+                          data,count=secret.subn(b'REDACTED_CREDENTIAL',data)
+                          row.update(redacted_count=count,bytes=len(data))
+                      path=p.unquote(p.urlsplit(url).path)
+                      parts=[x for x in path.split('/') if x]
+                      if any(x in ('.','..') or not re.fullmatch(r'[A-Za-z0-9_.@+-]+',x) for x in parts): raise ValueError('unsafe path')
+                      if not parts or path.endswith('/'): parts.append('index.html')
+                      elif ct=='text/html' and not pathlib.PurePosixPath(parts[-1]).suffix: parts.append('index.html')
+                      dest=root.joinpath(host,*parts); dest.parent.mkdir(parents=True,exist_ok=True); dest.write_bytes(data)
+                      total+=len(data); row.update(saved=True,path=str(dest.relative_to(root)),sha256=hashlib.sha256(data).hexdigest())
+                      links=[]
+                      if ct=='text/html':
+                          h=Parser(); h.feed(data.decode('utf-8','replace')); links=h.links
+                      elif ct=='text/css':
+                          links=re.findall(r"url\(['\x22]?([^)'\x22]+)",data.decode('utf-8','replace'))
+                      if ct in ('text/html','text/javascript','application/javascript','application/x-javascript'):
+                          links += re.findall(r"""['"]((?:/|\./)?[\w@.+/-]+\.(?:html|js|mjs|css|webp|png|svg|woff2?))(?:\?[^'"]*)?['"]""",data.decode('utf-8','replace'))
+                      for link in links:
+                          v=p.urlsplit(p.urljoin(url,link))
+                          if v.scheme!='https' or v.netloc!=host or v.path.startswith(('/api/','/auth/','/admin/','/login','/logout','/dashboard/')): continue
+                          ext=pathlib.PurePosixPath(v.path).suffix.lower()
+                          if ext in public_ext or v.path.strip('/') in known_slugs:
+                              queue.append(p.urlunsplit(('https',host,v.path,'','')))
+                  except Exception as e:
+                      row.update(saved=False,error=str(e)[:180])
+          (root/'manifest.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
+          for host in hosts:
+              rows=[r for r in report if p.urlsplit(r['url']).netloc==host]
+              print(host,'saved',sum(bool(r.get('saved')) for r in rows),'attempted',len(rows),'root',next((r.get('http',r.get('error')) for r in rows if r['url']=='https://'+host+'/'),None))
+          if not any(r.get('saved') for r in report): raise SystemExit('No public assets recovered; inspect manifest')
+          PY
+      - name: Save recovery artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mwg-insight-print-safe-20261205
+          path: public-recovery/
+          retention-days: 7
