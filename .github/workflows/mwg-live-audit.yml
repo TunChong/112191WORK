@@ -1,0 +1,32 @@
+name: Verify live public R5.2
+on:
+  push:
+    branches: [release/112191-render-r5]
+    paths: ['.github/workflows/mwg-live-audit.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install playwright
+      - name: Read-only route verification and browser smoke tests
+        run: python mwg-r5/live_audit.py
+      - name: Save test evidence only
+        if: always()
+        run: |
+          if test -f mwg-r5/live-audit.json; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add mwg-r5/live-audit.json
+            git diff --cached --quiet || git commit -m 'audit: live public route verification'
+            git push origin HEAD:release/112191-render-r5
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mwg-live-audit
+          path: mwg-r5/live-audit.json
+          retention-days: 7
