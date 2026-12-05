@@ -1,7 +1,9 @@
 {
   "audio-mau-local.mp3": {
-    "available": false,
-    "reason": "FileNotFoundError"
+    "available": true,
+    "bytes": 479991,
+    "duration": 79.96081632653062,
+    "sha256": "2ccb2fdd5402820b9b7f133088ae6d1c10f640c023938cebee2aa88e46b2f583"
   },
   "line-qr-tunchongdei.png": {
     "available": false,
